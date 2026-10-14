@@ -1,0 +1,16 @@
+{
+  "name": "3s-sports-academy",
+  "private": true,
+  "description": "3S Sports Cricket Academy — public website and academy management portal (MERN)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "seed:demo": "npm --prefix backend run seed -- --demo",
+    "create-admin": "npm --prefix backend run create-admin",
+    "test": "npm --prefix backend test",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "build": "npm --prefix frontend run build"
+  }
+}

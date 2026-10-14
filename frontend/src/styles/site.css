@@ -1,0 +1,190 @@
+/*
+ * Public website brand layer. Everything is scoped under .site (PublicLayout) so the
+ * management portal keeps its own design.
+ *
+ * Contrast notes (WCAG AA, measured):
+ *   navy #061F3D on orange #FF6500 ........ 5.6:1  (primary buttons)
+ *   orange #FF6500 on navy ................. 5.6:1  (labels on dark)
+ *   orange-text #B84300 on paper/white ..... 4.9 / 5.5:1 (labels on light)
+ */
+:root {
+  --font-sport: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --paper: #f5f2ea;
+  --ink-bg: #061f3d;
+  --orange-text: #b84300;
+  --muted-on-paper: #5b6474;
+}
+
+.site {
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+}
+
+/* ---------- Typography ---------- */
+.site h1,
+.site h2 {
+  font-family: var(--font-sport);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+}
+.site h3 {
+  font-family: var(--font-sport);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  font-size: 1.35rem;
+}
+.site .display { font-size: clamp(2.4rem, 1.4rem + 3.8vw, 4.75rem); margin-bottom: var(--space-5); }
+.site .section-head h2 { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.75rem); }
+.site .page-hero h1 { font-size: clamp(2.8rem, 1.6rem + 4.6vw, 5.6rem); font-weight: 800; }
+.site .accent { color: var(--orange-500); }
+.site .section:not(.section--navy):not(.section--ink) .accent { color: var(--orange-text); }
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sport);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+  margin-bottom: var(--space-4);
+}
+.label::before { content: ''; width: 28px; height: 3px; background: currentColor; }
+.label--light { color: var(--orange-500); }
+.site .eyebrow { color: var(--orange-text); }
+.site .section--navy .eyebrow,
+.site .page-hero .eyebrow,
+.site .hero .eyebrow,
+.site .cta .eyebrow { color: var(--orange-500); }
+
+/* ---------- Buttons ---------- */
+.site .btn {
+  border-radius: 4px;
+  font-family: var(--font-sport);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding-inline: 1.4rem;
+}
+.site .btn--primary { --btn-bg: var(--orange-500); --btn-fg: var(--navy-900); }
+.site .btn--primary:hover { --btn-bg: #ff7a26; box-shadow: none; }
+.site .btn--sm { font-size: 0.92rem; padding-inline: 1rem; }
+.site .btn--lg { font-size: 1.15rem; min-height: 54px; padding-inline: 1.8rem; }
+.site .btn--outline { --btn-border: var(--navy-800); }
+.site .btn--outline:hover { --btn-bg: var(--navy-800); --btn-fg: var(--white); }
+.site .btn--icon { padding: 0; }
+.site .btn svg { transition: transform 0.2s var(--ease); }
+.site .btn:hover svg:last-child { transform: translateX(3px); }
+
+/* ---------- Sections ---------- */
+.section--paper { background: var(--paper); }
+.section--ink { background: var(--ink-bg); color: #c9d6e6; }
+.section--ink h2,
+.section--ink h3 { color: var(--white); }
+
+.section-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-7);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-7);
+}
+.section-intro > div { max-width: 760px; }
+.section-intro .display { margin-bottom: 0; }
+.section-intro > p { max-width: 42ch; margin: 0; font-size: var(--fs-lg); }
+.section--ink .section-intro > p { color: #b9c9dc; }
+
+/* ---------- Navigation ---------- */
+.site .nav__link { font-family: var(--font-sport); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.site .nav__link.active::after { height: 3px; border-radius: 0; }
+.site .drawer__link { font-family: var(--font-sport); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.nav--overlay {
+  background: linear-gradient(180deg, rgba(3, 14, 28, 0.78) 0%, rgba(3, 14, 28, 0.35) 70%, rgba(3, 14, 28, 0) 100%);
+  box-shadow: none;
+}
+.nav { transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+
+/* ---------- Cards on public pages: flatter, sharper ---------- */
+.site .program-card,
+.site .coach-card,
+.site .why-card,
+.site .testimonial,
+.site .event-card,
+.site .fixture,
+.site .level-card { box-shadow: none; }
+.site .why-card__icon { border-radius: 4px; background: var(--ink-bg); }
+.site .hero-strip__icon,
+.site .contact-card__icon { border-radius: 4px; }
+.site .chip { border-radius: 4px; font-family: var(--font-sport); text-transform: uppercase; letter-spacing: 0.06em; font-size: 1rem; }
+
+/* ---------- Footer ---------- */
+.site .footer h3 { font-size: 1.15rem; letter-spacing: 0.08em; }
+.site .footer { border-top: 4px solid var(--orange-500); }
+
+/* Hide stretched link focus outline on the link itself; show it on the card */
+.stretched-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.stretched-link:focus-visible { box-shadow: none; }
+.stretched-link:focus-visible::after { box-shadow: inset 0 0 0 3px var(--orange-500); }
+
+/* Touch targets: footer links get a 32px tap height (WCAG 2.5.8 asks for at least 24px). */
+.site .footer ul { gap: 0.15rem; }
+.site .footer ul a,
+.site .footer__bottom a { display: inline-flex; align-items: center; min-height: 32px; }
+.site .footer__contact li { align-items: center; }
+.site .footer__contact svg { margin-top: 0; }
+
+/* Narrow phones (320px): let grid tracks shrink below their content's min width. */
+.site .join-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
+.site .cta { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+@media (max-width: 960px) { .site .join-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .site .cta { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 380px) {
+  .site .form-card { padding: 1rem; }
+  .site .cta__body { padding: 1.5rem 1.1rem; }
+}
+@media (max-width: 400px) { .site .btn { white-space: normal; text-align: center; line-height: 1.2; } }
+@media (max-width: 480px) { .site .mentor__photo { max-width: calc(100% - 14px); margin-right: 14px; } .site .mentor__photo::before { inset: 10px -10px -10px 10px; } }
+
+/* ---------- Motion primitives (no animation library needed) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease) var(--reveal-delay, 0s), transform 0.6s var(--ease) var(--reveal-delay, 0s);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+.hero-in { animation: hero-in 0.8s var(--ease) both; animation-delay: var(--d, 0s); }
+.hero-in--fade { animation-name: hero-in-fade; }
+@keyframes hero-in { from { transform: translateY(28px); } }
+@keyframes hero-in-fade { from { opacity: 0; transform: translateY(20px); } }
+.drawer--anim { animation: drawer-in 0.25s var(--ease); }
+.drawer-backdrop--anim { animation: fade-in 0.2s ease; }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-in,
+  .drawer--anim,
+  .drawer-backdrop--anim { animation: none; }
+}
+
+/* Orange text on light backgrounds uses the AA-safe shade. */
+.site .coach-card__role,
+.site .program-card__link,
+.site .checklist svg,
+.site .contact-card__icon,
+.site .steps li::before,
+.site .hero-strip__icon { color: var(--orange-text); }
+.site .footer .footer__title { color: var(--white); font-size: 1.15rem; letter-spacing: 0.08em; margin: 0 0 var(--space-4); }
+/* Links inside running text are underlined, not identified by colour alone (WCAG 1.4.1). */
+.site p a:not(.btn),
+.site label a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }

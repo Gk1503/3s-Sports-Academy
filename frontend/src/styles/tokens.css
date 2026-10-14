@@ -1,0 +1,70 @@
+/* Design tokens — 3S Sports navy & orange identity */
+:root {
+  --navy-900: #061f3d;
+  --navy-800: #06264a;
+  --navy-700: #0b3563;
+  --navy-600: #154679;
+  --navy-100: #e3ecf7;
+  --orange-600: #e25800;
+  --orange-500: #ff6500;
+  --orange-400: #ff6b00;
+  --orange-100: #fff0e8;
+  --white: #ffffff;
+  --bg-blue: #f3f8fd;
+  --bg-peach: #fff0e8;
+  --text: #344054;
+  --text-strong: #101828;
+  --muted: #667085;
+  --border: #e5e7eb;
+  --border-strong: #d0d5dd;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+
+  --success: #067647;
+  --success-bg: #ecfdf3;
+  --warning: #b54708;
+  --warning-bg: #fffaeb;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --info: #175cd3;
+  --info-bg: #eff8ff;
+
+  --font-display: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-3xl: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  --fs-hero: clamp(2.3rem, 1.4rem + 3.6vw, 4.1rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --section-y: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow: 0 4px 14px rgba(6, 38, 74, 0.08);
+  --shadow-lg: 0 18px 40px rgba(6, 38, 74, 0.14);
+
+  --container: 1200px;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --nav-h: 92px;
+  --sidebar-w: 260px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --focus: 0 0 0 3px rgba(255, 101, 0, 0.35);
+}
