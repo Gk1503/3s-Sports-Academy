@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Brand } from './Navbar';
-import { NewsletterForm } from './NewsletterForm';
 import { SocialLinks } from './SocialLinks';
 import { usePublicHome } from '../../hooks/usePublicHome';
 import { telHref } from '../../utils/format';
@@ -22,19 +21,16 @@ export function Footer() {
           <h2 className="footer__title">Quick Links</h2>
           <ul>
             <li><Link to="/about">About the Academy</Link></li>
-            <li><Link to="/coaches">Our Coaches</Link></li>
             <li><Link to="/facilities">Facilities</Link></li>
             <li><Link to="/gallery">Gallery</Link></li>
-            <li><Link to="/matches-events">Matches &amp; Events</Link></li>
-            <li><Link to="/join">Join the Academy</Link></li>
-            <li><Link to="/login">Portal Login</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
         <div>
           <h2 className="footer__title">Coaching Programs</h2>
           <ul>
             {programs.map((p) => (
-              <li key={p._id}><Link to={`/programs#${p.slug}`}>{p.title}</Link></li>
+              <li key={p._id}>{p.title}</li>
             ))}
           </ul>
         </div>
@@ -45,8 +41,6 @@ export function Footer() {
             {s.contact?.email && <li><Mail size={16} aria-hidden /><a href={`mailto:${s.contact.email}`}>{s.contact.email}</a></li>}
             {(s.contact?.address || s.contact?.mapLabel) && <li><MapPin size={16} aria-hidden /><span>{s.contact.address || s.contact.mapLabel}</span></li>}
           </ul>
-          <h2 className="footer__title" style={{ marginTop: 'var(--space-5)', marginBottom: 'var(--space-2)' }}>Academy Updates</h2>
-          <NewsletterForm />
         </div>
       </div>
       <div className="container footer__bottom">

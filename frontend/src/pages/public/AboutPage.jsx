@@ -2,11 +2,11 @@ import { Compass, Layers, Sparkles, Target } from 'lucide-react';
 import { usePublicHome } from '../../hooks/usePublicHome';
 import { useSeo } from '../../hooks/useSeo';
 import { PageHero, Reveal, SectionHead } from '../../components/public/Reveal';
-import { IntroSection, MentorSection, WhySection, FacilitiesSection, CTASection, StatsSection } from '../../components/public/sections';
+import { IntroSection, MentorSection, WhySection, StatsSection } from '../../components/public/sections';
 
 export default function AboutPage() {
   useSeo({ title: 'About the Academy', description: 'About 3S Sports Cricket Academy: vision, mission, coaching philosophy, training levels and the head coach’s message.', path: '/about' });
-  const { data, isLoading } = usePublicHome();
+  const { data } = usePublicHome();
   const s = data?.settings || {};
   const pillars = [
     { icon: Compass, title: 'Coaching philosophy', text: s.about?.philosophy },
@@ -19,7 +19,7 @@ export default function AboutPage() {
       <IntroSection settings={s} showLink={false} />
       <StatsSection stats={s.stats} />
       {pillars.length > 0 && (
-        <section className="section section--blue">
+        <section className="section section--tint">
           <div className="container">
             <SectionHead center eyebrow="How we coach" title="Our Approach to Player Development" />
             <div className="why-grid">
@@ -42,7 +42,7 @@ export default function AboutPage() {
             <div className="levels">
               {s.trainingLevels.map((l, i) => (
                 <Reveal key={l.title} className="level-card" delay={i * 0.06}>
-                  <h3><Sparkles size={16} aria-hidden style={{ color: 'var(--orange-text)', marginRight: 6, verticalAlign: '-2px' }} />{l.title}</h3>
+                  <h3><Sparkles size={16} aria-hidden style={{ color: 'var(--lime-text)', marginRight: 6, verticalAlign: '-2px' }} />{l.title}</h3>
                   <p>{l.description}</p>
                 </Reveal>
               ))}
@@ -51,8 +51,6 @@ export default function AboutPage() {
         </section>
       )}
       <WhySection />
-      <FacilitiesSection facilities={data?.facilities || []} loading={isLoading} />
-      <CTASection />
     </>
   );
 }

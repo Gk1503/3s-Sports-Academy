@@ -15,9 +15,9 @@ export function Reveal({ children, delay = 0, as: Comp = 'div', className = '', 
   );
 }
 
-export function SectionHead({ eyebrow, title, text, center, children }) {
+export function SectionHead({ eyebrow, title, text, center, wide, children }) {
   return (
-    <Reveal className={`section-head ${center ? 'section-head--center' : ''} ${children ? 'section-head--split' : ''}`}>
+    <Reveal className={`section-head ${center ? 'section-head--center' : ''} ${children ? 'section-head--split' : ''} ${wide ? 'section-head--wide' : ''}`}>
       <div>
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h2>{title}</h2>
@@ -28,9 +28,9 @@ export function SectionHead({ eyebrow, title, text, center, children }) {
   );
 }
 
-export function PageHero({ title, text, image, eyebrow }) {
+export function PageHero({ title, text, image, eyebrow, wide }) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero ${wide ? 'page-hero--wide' : ''}`}>
       {image && (
         <div className="page-hero__bg" aria-hidden>
           <img src={image} alt="" />

@@ -1,7 +1,5 @@
 import { AlertTriangle, Inbox } from 'lucide-react';
 import { Button } from './Button';
-import { STATUS_TONE } from '../../utils/constants';
-import { titleCase } from '../../utils/format';
 
 export function Spinner({ label = 'Loading' }) {
   return <span className="spinner" role="status" aria-label={label} />;
@@ -35,30 +33,4 @@ export function ErrorState({ error, onRetry, title = 'Could not load this conten
       {onRetry && <Button variant="outline" size="sm" onClick={onRetry} style={{ marginTop: 12 }}>Try again</Button>}
     </div>
   );
-}
-
-export function Badge({ tone = 'neutral', children }) {
-  return <span className={`badge ${tone !== 'neutral' ? `badge--${tone}` : ''}`}>{children}</span>;
-}
-
-export function StatusBadge({ status, label }) {
-  if (!status) return <Badge>—</Badge>;
-  return <Badge tone={STATUS_TONE[status] || 'neutral'}>{label || titleCase(status)}</Badge>;
-}
-
-export function Alert({ tone = 'info', children, icon: Icon }) {
-  return (
-    <div className={`alert alert--${tone}`} role={tone === 'danger' ? 'alert' : 'status'}>
-      {Icon && <Icon size={18} aria-hidden style={{ flexShrink: 0, marginTop: 2 }} />}
-      <div>{children}</div>
-    </div>
-  );
-}
-
-/** Standard loading / error / empty switch for query results. */
-export function QueryState({ query, empty, emptyProps, skeleton, children }) {
-  if (query.isLoading) return skeleton ?? <PageLoader />;
-  if (query.isError) return <ErrorState error={query.error} onRetry={query.refetch} />;
-  if (empty) return <EmptyState {...emptyProps} />;
-  return children;
 }

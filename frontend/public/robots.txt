@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /portal
-Disallow: /login
 Disallow: /api/
 
 Sitemap: https://3s-sports.vercel.app/sitemap.xml

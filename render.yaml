@@ -8,20 +8,18 @@ services:
     startCommand: npm run sync-indexes && node server.js
     healthCheckPath: /api/health
     envVars:
+      - key: NODE_VERSION
+        value: "22"
       - key: NODE_ENV
         value: production
+      # Must equal the number of proxies in front of the app. Verify after deploy (docs/DEPLOYMENT.md, step 5):
+      # too low makes all visitors share one rate-limit bucket; too high lets clients spoof their IP.
       - key: TRUST_PROXY
         value: "1"
       - key: MONGODB_URI
         sync: false
-      - key: JWT_SECRET
-        generateValue: true
       - key: CLIENT_ORIGINS
         sync: false
-      - key: COOKIE_SECURE
-        value: "true"
-      - key: COOKIE_SAMESITE
-        value: lax
       - key: UPLOAD_DIR
         value: /var/data/uploads
     disk:

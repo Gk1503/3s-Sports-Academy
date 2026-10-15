@@ -1,17 +1,18 @@
-/* Design tokens — 3S Sports navy & orange identity */
+/* Design tokens — 3S Sports black, neon lime & white identity */
 :root {
-  --navy-900: #061f3d;
-  --navy-800: #06264a;
-  --navy-700: #0b3563;
-  --navy-600: #154679;
-  --navy-100: #e3ecf7;
-  --orange-600: #e25800;
-  --orange-500: #ff6500;
-  --orange-400: #ff6b00;
-  --orange-100: #fff0e8;
+  --ink-900: #0a0a0a; /* header, footer, hero and dark sections */
+  --ink-800: #000000; /* deepest panels, outline buttons, chips */
+  --ink-700: #0a0a0a;
+  --ink-600: #262626;
+  --ink-100: #f0f0f0;
+  --lime-950: #0a0a0a; /* text on lime buttons */
+  --lime-600: #a3e635;
+  --lime-500: #ccff00; /* neon lime: buttons, bars, underlines */
+  --lime-400: #d9ff4d;
+  --lime-100: #f7fee7;
   --white: #ffffff;
-  --bg-blue: #f3f8fd;
-  --bg-peach: #fff0e8;
+  --bg-tint: #f5f5f5;
+  --bg-lime: #f7fee7;
   --text: #344054;
   --text-strong: #101828;
   --muted: #667085;
@@ -58,13 +59,13 @@
   --radius-full: 999px;
 
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow: 0 4px 14px rgba(6, 38, 74, 0.08);
-  --shadow-lg: 0 18px 40px rgba(6, 38, 74, 0.14);
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.14);
 
   --container: 1200px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
   --nav-h: 92px;
   --sidebar-w: 260px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --focus: 0 0 0 3px rgba(255, 101, 0, 0.35);
+  --focus: 0 0 0 3px rgba(204, 255, 0, 0.35);
 }

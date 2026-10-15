@@ -57,7 +57,7 @@ export function HeroVideo({ desktopSrc, mobileSrc, poster, mobilePoster, label =
     <div className="hero-media">
       <picture>
         {mobilePoster && <source media={MOBILE_QUERY} srcSet={mediaUrl(mobilePoster)} />}
-        <img src={mediaUrl(poster)} alt="" fetchpriority="high" decoding="async" width="1600" height="900" />
+        <img src={mediaUrl(poster)} alt="" fetchPriority="high" decoding="async" width="1600" height="900" />
       </picture>
       {showVideo && (
         <video
@@ -120,17 +120,27 @@ export function VideoPanel({ src, poster, caption }) {
 
   return (
     <figure ref={wrap} className="video-panel">
-      <div className="video-panel__frame">
-        {near && !failed ? (
-          <video ref={ref} src={mediaUrl(src)} poster={mediaUrl(poster)} muted loop playsInline preload="metadata" onError={() => setFailed(true)} aria-describedby="video-panel-caption" />
-        ) : (
-          <img src={mediaUrl(poster)} alt="" loading="lazy" decoding="async" />
-        )}
-        {near && !failed && (
-          <button type="button" className="hero-media__toggle" onClick={toggle} aria-label={paused ? 'Play video' : 'Pause video'}>
-            {paused ? <Play size={18} aria-hidden /> : <Pause size={18} aria-hidden />}
-          </button>
-        )}
+      {/* Torn-paper border: a backing layer roughened by an SVG filter, so the video itself stays sharp. */}
+      <svg className="video-panel__defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="video-panel-torn" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <div className="video-panel__paper">
+        <div className="video-panel__torn" aria-hidden="true" />
+        <div className="video-panel__frame">
+          {near && !failed ? (
+            <video ref={ref} src={mediaUrl(src)} poster={mediaUrl(poster)} muted loop playsInline preload="metadata" onError={() => setFailed(true)} aria-describedby="video-panel-caption" />
+          ) : (
+            <img src={mediaUrl(poster)} alt="" loading="lazy" decoding="async" />
+          )}
+          {near && !failed && (
+            <button type="button" className="hero-media__toggle" onClick={toggle} aria-label={paused ? 'Play video' : 'Pause video'}>
+              {paused ? <Play size={18} aria-hidden /> : <Pause size={18} aria-hidden />}
+            </button>
+          )}
+        </div>
       </div>
       {caption && <figcaption id="video-panel-caption">{caption}</figcaption>}
     </figure>

@@ -64,7 +64,7 @@ const testimonialSchema = new Schema(
     text: { type: String, required: true, trim: true, maxlength: 600 },
     rating: { type: Number, min: 1, max: 5, default: 5 },
     roleLabel: { type: String, trim: true, maxlength: 60 },
-    // Must be confirmed by an admin (permission obtained from the player/parent) before it can appear publicly.
+    // Must be confirmed (permission obtained from the player/parent) before it can appear publicly.
     consentConfirmed: { type: Boolean, default: false },
     order: { type: Number, default: 0 },
     isPublished: { type: Boolean, default: true },
@@ -99,36 +99,6 @@ const galleryItemSchema = new Schema(
 galleryItemSchema.index({ isPublished: 1, category: 1, order: 1 });
 export const GalleryItem = mongoose.model('GalleryItem', galleryItemSchema);
 
-export const EVENT_TYPES = ['camp', 'trial', 'workshop', 'ceremony', 'tournament', 'other'];
-const eventSchema = new Schema(
-  {
-    title: { type: String, required: true, trim: true, maxlength: 120 },
-    type: { type: String, enum: EVENT_TYPES, default: 'other' },
-    description: { type: String, trim: true, maxlength: 3000 },
-    startDate: { type: Date, required: true },
-    endDate: Date,
-    venue: { type: String, trim: true, maxlength: 160 },
-    image: imageRef,
-    registrationOpen: { type: Boolean, default: false },
-    isPublished: { type: Boolean, default: false },
-    createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
-  },
-  { timestamps: true },
-);
-eventSchema.index({ isPublished: 1, startDate: 1 });
-export const Event = mongoose.model('Event', eventSchema);
-
-const subscriberSchema = new Schema(
-  {
-    email: { type: String, required: true, trim: true, lowercase: true, maxlength: 160 },
-    status: { type: String, enum: ['subscribed', 'unsubscribed'], default: 'subscribed' },
-    source: { type: String, default: 'website' },
-  },
-  { timestamps: true },
-);
-subscriberSchema.index({ email: 1 }, { unique: true });
-export const Subscriber = mongoose.model('Subscriber', subscriberSchema);
-
 // Singleton document holding editable website content and contact details.
 const settingsSchema = new Schema(
   {
@@ -140,7 +110,7 @@ const settingsSchema = new Schema(
     mentor: { name: String, designation: String, message: String, photo: imageRef },
     contact: { phone: String, email: String, whatsapp: String, address: String, mapEmbedUrl: String, mapLabel: String },
     social: { instagram: String, youtube: String, facebook: String },
-    // Stats render publicly only when an admin enters verified values.
+    // Stats render publicly only when verified values are entered.
     stats: [{ _id: false, label: String, value: String }],
     trainingLevels: [{ _id: false, title: String, description: String }],
     footerCredit: String,

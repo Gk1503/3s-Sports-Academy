@@ -1,16 +1,13 @@
 /**
  * Seeds website content recovered from the original site (idempotent: existing records are left untouched).
- *   npm run seed            -> content only (safe for production first run)
- *   npm run seed -- --demo  -> also adds clearly-labelled DEMO academy data for local development
+ *   npm run seed            -> website content (safe for production first run)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { connectDB, disconnectDB } from '../config/db.js';
-import { config } from '../config/env.js';
-import { SiteSettings, Program, CoachPublicProfile, Testimonial, Facility, GalleryCategory, GalleryItem, PerformanceMetric } from '../models/index.js';
+import { SiteSettings, Program, CoachPublicProfile, Testimonial, Facility, GalleryCategory, GalleryItem } from '../models/index.js';
 import * as content from './seed-data/content.js';
-import { seedDemo } from './seed-demo.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -32,7 +29,6 @@ async function main() {
   await upsertMany(CoachPublicProfile, content.coaches, 'name');
   await upsertMany(Testimonial, content.testimonials, 'name');
   await upsertMany(Facility, content.facilities, 'title');
-  await upsertMany(PerformanceMetric, content.metrics, 'key');
 
   const gallery = JSON.parse(fs.readFileSync(path.join(here, 'seed-data/gallery.json'), 'utf8'));
   await upsertMany(GalleryCategory, gallery.categories, 'slug');
@@ -49,10 +45,6 @@ async function main() {
     console.log('  GalleryItem: already present');
   }
 
-  if (process.argv.includes('--demo')) {
-    if (config.isProd) throw new Error('Refusing to seed demo data in production');
-    await seedDemo();
-  }
   await disconnectDB();
   console.log('Done.');
 }

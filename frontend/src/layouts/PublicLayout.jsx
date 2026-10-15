@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from '../components/public/Navbar';
 import { Footer } from '../components/public/Footer';
+import { IntroGate } from '../components/public/IntroGate';
 import { PageLoader } from '../components/ui/Feedback';
 
 /** Scrolls to top on navigation, or to the #hash target once it renders. */
@@ -38,6 +39,7 @@ export default function PublicLayout() {
         </Suspense>
       </main>
       <Footer />
+      <IntroGate />
     </div>
   );
 }

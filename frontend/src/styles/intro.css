@@ -1,0 +1,73 @@
+/* =====================================================================
+   Self-drawing pencil intro (components/public/IntroGate.jsx).
+   Timeline (overlay mounts at 0s):
+     0.0-0.3  blue screen
+     0.3-3.7  one continuous line draws the batter (stroke-dashoffset 1 -> 0)
+     4.5-5.1  overlay fades away over the real page, then is removed
+   ===================================================================== */
+
+html.intro-active { overflow: hidden; scrollbar-gutter: stable; }
+/* Hold the hero's own entrance until the reveal, so it plays as the page appears. */
+html.intro-active .hero-in { animation-play-state: paused; }
+
+.pencil-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: hidden;
+  background: #0a0a0a;
+  animation: pencil-out 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 4.5s forwards;
+}
+
+.pencil-intro__art { width: min(100%, 900px, calc((100svh - 200px) * 1.5)); text-align: center; }
+.pencil-intro__svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.pencil-intro__line {
+  fill: none;
+  stroke: #fafafa;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pencil-draw 3.4s cubic-bezier(0.45, 0.05, 0.35, 1) 0.3s forwards;
+}
+.pencil-intro__line--ghost {
+  stroke: #d4d4d4;
+  stroke-width: 1;
+  opacity: 0.45;
+  transform: translate(1.2px, 0.8px);
+  animation-delay: 0.42s;
+}
+
+.pencil-intro__skip {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e5e5e5;
+  font-family: var(--font-sport, inherit);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.pencil-intro__skip:hover { background: var(--lime-500); border-color: var(--lime-500); color: var(--lime-950); }
+.pencil-intro__skip:focus-visible { outline: 3px solid #22c55e; outline-offset: 3px; }
+
+@keyframes pencil-draw { to { stroke-dashoffset: 0; } }
+@keyframes pencil-out { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pencil-intro { display: none; }
+}

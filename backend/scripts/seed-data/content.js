@@ -37,6 +37,7 @@ export const settings = {
     email: 'info@3sportsacademy.com',
     // Location from the original site's embedded map.
     mapLabel: 'Jhansi Ki Rani Maidan',
+    address: 'Jhansi Ki Rani Maidan, Sector 9, Sanpada, Navi Mumbai - 400705',
     mapEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.088818351099!2d73.01043987466481!3d19.059832152481004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c1fd6c9f48f9%3A0x561150caa16b8925!2sJhansi%20ki%20Rani%20maidan!5e0!3m2!1sen!2sin!4v1760850810216!5m2!1sen!2sin',
   },
@@ -123,25 +124,4 @@ export const facilities = [
   { title: 'Practice Pitch', description: 'Pitch used for practice matches and match simulation.', image: img('facility-pitch'), order: 4 },
   { title: 'Training Equipment', description: 'Batting, bowling and fielding equipment used during coached sessions.', image: img('facility-equipment'), order: 5 },
   { title: 'Fitness & Conditioning', description: 'Warm-up, mobility and conditioning work on the ground.', image: img('program-fitness'), order: 6 },
-];
-
-export const metrics = [
-  { key: 'runs', label: 'Runs scored', category: 'batting', unit: 'runs', min: 0, order: 1 },
-  { key: 'ballsFaced', label: 'Balls faced', category: 'batting', unit: 'balls', min: 0, order: 2 },
-  { key: 'fours', label: 'Fours', category: 'batting', min: 0, order: 3 },
-  { key: 'sixes', label: 'Sixes', category: 'batting', min: 0, order: 4 },
-  { key: 'battingTechnique', label: 'Technique rating', category: 'batting', type: 'rating', min: 1, max: 10, order: 5 },
-  { key: 'oversBowled', label: 'Overs bowled', category: 'bowling', unit: 'overs', min: 0, order: 1 },
-  { key: 'runsConceded', label: 'Runs conceded', category: 'bowling', unit: 'runs', min: 0, higherIsBetter: false, order: 2 },
-  { key: 'wickets', label: 'Wickets', category: 'bowling', min: 0, max: 10, order: 3 },
-  { key: 'bowlingAccuracy', label: 'Line & length accuracy', category: 'bowling', type: 'rating', min: 1, max: 10, order: 4 },
-  { key: 'catchesTaken', label: 'Catches taken', category: 'fielding', min: 0, order: 1 },
-  { key: 'catchesAttempted', label: 'Catches attempted', category: 'fielding', min: 0, order: 2 },
-  { key: 'throwAccuracy', label: 'Throwing accuracy', category: 'fielding', unit: '%', min: 0, max: 100, order: 3 },
-  { key: 'fieldingAgility', label: 'Agility rating', category: 'fielding', type: 'rating', min: 1, max: 10, order: 4 },
-  { key: 'sprint20m', label: '20 m sprint', category: 'fitness', unit: 's', min: 0, higherIsBetter: false, order: 1 },
-  { key: 'yoyoLevel', label: 'Yo-Yo test level', category: 'fitness', unit: 'level', min: 0, order: 2 },
-  { key: 'agilityTest', label: 'Agility (T-test)', category: 'fitness', unit: 's', min: 0, higherIsBetter: false, order: 3 },
-  { key: 'pushUps', label: 'Push-ups (1 min)', category: 'fitness', unit: 'reps', min: 0, order: 4 },
-  { key: 'enduranceRating', label: 'Endurance rating', category: 'fitness', type: 'rating', min: 1, max: 10, order: 5 },
 ];

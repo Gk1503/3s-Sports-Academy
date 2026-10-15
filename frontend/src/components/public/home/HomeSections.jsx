@@ -1,22 +1,24 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Mail, MapPin, Phone, Quote } from 'lucide-react';
+import { ArrowRight, ChevronDown, Quote } from 'lucide-react';
 import { Button } from '../../ui/Button';
 import { Skeleton } from '../../ui/Feedback';
 import { Reveal } from '../Reveal';
 import { HeroVideo, VideoPanel } from '../HeroVideo';
-import { Illustration } from '../Illustration';
-import { Lightbox } from '../Lightbox';
+import { HeroSlideshow } from '../HeroSlideshow';
 import { mediaUrl } from '../../../services/api';
-import { telHref } from '../../../utils/format';
 import { responsive } from '../../../utils/media';
 
-const DEFAULT_VIDEO = {
-  desktopUrl: '/media/video/hero-desktop.mp4',
-  mobileUrl: '/media/video/hero-mobile.mp4',
-  posterUrl: '/media/video/hero-poster-desktop.webp',
-  mobilePosterUrl: '/media/video/hero-poster-mobile.webp',
-};
+// Landscape (16:9) photos so they fill a desktop screen without being zoomed or cropped.
+const HERO_SLIDES = [
+  '/media/video/hero-poster-desktop.webp',
+  '/media/gallery/ground.webp',
+  '/media/gallery/3spl1.webp',
+  '/media/gallery/all10.webp',
+  '/media/gallery/event5.webp',
+  '/media/gallery/wt10.webp',
+  '/media/gallery/all5.webp',
+];
+// Portrait version of the first photo for phones (keep in sync with the preloads in index.html).
+const HERO_MOBILE_FIRST = '/media/video/hero-poster-mobile.webp';
 const FALLBACK_TITLE = 'Build your game. Own your future.';
 const FALLBACK_LEDE = 'Develop your skills, strengthen your mindset, and take your cricket journey to the next level with 3S Sports Cricket Academy.';
 
@@ -31,19 +33,24 @@ function Label({ children, light }) {
 }
 
 // ---------------------------------------------------------------- hero
-export function HomeHero({ settings, programs }) {
+export function HomeHero({ settings }) {
   const hero = settings?.hero || {};
-  const video = { ...DEFAULT_VIDEO, ...Object.fromEntries(Object.entries(hero.video || {}).filter(([, v]) => v)) };
+  // Settings → Homepage hero video: a desktop video URL switches the hero to video; otherwise the photo slideshow.
+  const video = hero.video?.desktopUrl ? hero.video : null;
   const [a, b] = splitTitle(hero.title || FALLBACK_TITLE);
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
-      <HeroVideo
-        desktopSrc={video.desktopUrl}
-        mobileSrc={video.mobileUrl}
-        poster={video.posterUrl}
-        mobilePoster={video.mobilePosterUrl}
-        label="Background video of academy training"
-      />
+      {video ? (
+        <HeroVideo
+          desktopSrc={video.desktopUrl}
+          mobileSrc={video.mobileUrl}
+          poster={video.posterUrl || HERO_SLIDES[0]}
+          mobilePoster={video.mobilePosterUrl || HERO_MOBILE_FIRST}
+          label="Background video of academy training"
+        />
+      ) : (
+        <HeroSlideshow slides={HERO_SLIDES} mobileFirst={HERO_MOBILE_FIRST} />
+      )}
       <div className="container home-hero__content">
         {/* CSS entrances: the headline and lede only move (never start invisible) so they paint immediately. */}
         <div className="hero-in hero-in--fade" style={{ '--d': '0.05s' }}>
@@ -55,19 +62,9 @@ export function HomeHero({ settings, programs }) {
         </h1>
         <p className="home-hero__lede hero-in" style={{ '--d': '0.3s' }}>{hero.subtitle || FALLBACK_LEDE}</p>
         <div className="home-hero__actions hero-in hero-in--fade" style={{ '--d': '0.4s' }}>
-          <Button to="/join" size="lg" iconRight={ArrowRight}>Join the Academy</Button>
           <Button href="#programs" size="lg" variant="light">Explore our programs</Button>
         </div>
       </div>
-      {programs?.length > 0 && (
-        <nav className="home-hero__disciplines" aria-label="Programs">
-          <div className="container">
-            {programs.map((p) => (
-              <Link key={p._id} to={`/programs#${p.slug}`}>{p.title}</Link>
-            ))}
-          </div>
-        </nav>
-      )}
       <a href="#intro" className="home-hero__scroll" aria-label="Scroll to introduction">
         <span>Scroll</span>
         <ChevronDown size={18} aria-hidden />
@@ -94,7 +91,7 @@ export function HomeIntro({ settings }) {
         </Reveal>
         <div className="home-intro__art">
           <div className="home-intro__panel">
-            <Illustration name="cover-drive" float />
+            <img src={mediaUrl('/media/site/batter-sketch.webp')} alt="" className="home-intro__sketch" loading="lazy" decoding="async" width="1038" height="1158" />
           </div>
           <Reveal className="home-intro__photo" delay={0.15}>
             <img {...responsive('/media/site/about-training.webp')} sizes="(max-width: 900px) 58vw, 26vw" alt="A 3S Sports coach briefing players before a session" loading="lazy" decoding="async" width="1800" height="1013" />
@@ -124,9 +121,8 @@ export function HomePrograms({ programs, loading }) {
               {p.image?.url && <img {...responsive(p.image.url, p.image.thumbUrl)} sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw" alt="" loading="lazy" decoding="async" />}
               <div className="program-tile__body">
                 <span className="program-tile__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3><Link to={`/programs#${p.slug}`} className="stretched-link">{p.title}</Link></h3>
+                <h3>{p.title}</h3>
                 <p>{p.summary}</p>
-                <span className="program-tile__more" aria-hidden>Learn more <ArrowRight size={16} /></span>
               </div>
             </Reveal>
           ))}
@@ -154,11 +150,10 @@ export function HomeExperience() {
           <Reveal>
             <Label>Inside a 3S session</Label>
             <h2 id="experience-title" className="display">Real training.<br />Real progress.</h2>
-            <p>Every photo here is from 3S Sports sessions — net practice, drills, match play and the conversations in between.</p>
             <Button to="/gallery" variant="outline" iconRight={ArrowRight}>See the gallery</Button>
           </Reveal>
           <div className="experience__ink">
-            <Illustration name="nets-practice" delay={0.1} />
+            <img src={mediaUrl('/media/site/batter-cut-sketch.webp')} alt="" className="experience__sketch" loading="lazy" decoding="async" width="798" height="600" />
           </div>
         </div>
         <ul className="experience__grid">
@@ -172,39 +167,6 @@ export function HomeExperience() {
             </Reveal>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------- illustration band
-const PILLARS = [
-  { title: 'Skill', text: 'Technique built through structured, repeatable drills.' },
-  { title: 'Discipline', text: 'Punctuality, effort and respect — on and off the field.' },
-  { title: 'Confidence', text: 'Belief that comes from preparation and match exposure.' },
-  { title: 'Fitness', text: 'The engine that lets skill last a full day of cricket.' },
-];
-
-export function HomeWay() {
-  return (
-    <section className="section section--ink way" aria-labelledby="way-title">
-      <div className="container way__grid">
-        <div className="way__art way__art--left"><Illustration name="fast-bowler" /></div>
-        <div className="way__text">
-          <Reveal>
-            <Label light>The 3S way</Label>
-            <h2 id="way-title" className="display">Develop the player.<br /><span className="accent">Build the person.</span></h2>
-          </Reveal>
-          <ul className="pillars">
-            {PILLARS.map((p, i) => (
-              <Reveal key={p.title} as="li" delay={i * 0.08}>
-                <strong>{p.title}</strong>
-                <span>{p.text}</span>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-        <div className="way__art way__art--right"><Illustration name="pull-shot" delay={0.4} /></div>
       </div>
     </section>
   );
@@ -238,14 +200,13 @@ export function HomeCoaches({ coaches, mentor, loading }) {
   const head = coaches.find((c) => c.isHeadCoach);
   const others = coaches.filter((c) => c !== head);
   return (
-    <section className="section section--paper" aria-labelledby="coaches-title">
+    <section className="section section--paper" id="coaches" aria-labelledby="coaches-title">
       <div className="container">
         <Reveal className="section-intro">
           <div>
             <Label>Coaching team</Label>
-            <h2 id="coaches-title" className="display">The people behind<br />the progress.</h2>
+            <h2 id="coaches-title" className="display">Meet our coaches.</h2>
           </div>
-          <Button to="/coaches" variant="outline" iconRight={ArrowRight}>Meet the coaches</Button>
         </Reveal>
         {loading && <Skeleton height={380} radius={6} />}
         {head && (
@@ -277,37 +238,6 @@ export function HomeCoaches({ coaches, mentor, loading }) {
   );
 }
 
-// ---------------------------------------------------------------- gallery
-export function HomeGallery({ gallery }) {
-  const [index, setIndex] = useState(null);
-  const items = (gallery || []).slice(0, 8);
-  if (!items.length) return null;
-  return (
-    <section className="section" aria-labelledby="gallery-title">
-      <div className="container">
-        <Reveal className="section-intro">
-          <div>
-            <Label>Gallery</Label>
-            <h2 id="gallery-title" className="display">Moments from the ground.</h2>
-          </div>
-          <Button to="/gallery" variant="outline" iconRight={ArrowRight}>Full gallery</Button>
-        </Reveal>
-        <ul className="bento">
-          {items.map((g, i) => (
-            <li key={g._id} className={`bento__item bento__item--${i}`}>
-              <button type="button" onClick={() => setIndex(i)} aria-label={`Open photo: ${g.caption || 'academy photo'}`}>
-                <img {...(i === 0 ? responsive(g.media.url, g.media.thumbUrl) : { src: mediaUrl(g.media.thumbUrl || g.media.url) })} sizes="(max-width: 800px) 100vw, 50vw" alt="" loading="lazy" decoding="async" />
-                {g.caption && <span className="bento__cap">{g.caption}</span>}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {index !== null && <Lightbox items={items} index={index} onIndex={setIndex} onClose={() => setIndex(null)} />}
-    </section>
-  );
-}
-
 // ---------------------------------------------------------------- facilities
 export function HomeFacilities({ facilities }) {
   if (!facilities?.length) return null;
@@ -330,60 +260,6 @@ export function HomeFacilities({ facilities }) {
                 {f.description && <p>{f.description}</p>}
               </div>
             </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------- join
-export function HomeJoin() {
-  return (
-    <section className="join-band" aria-labelledby="join-title">
-      <div className="container join-band__grid">
-        <Reveal className="join-band__text">
-          <Label light>Admissions</Label>
-          <h2 id="join-title" className="display">Your next innings<br /><span className="accent">starts here.</span></h2>
-          <p>Tell us about the player — age, experience and goals — and the academy team will recommend the right program and batch.</p>
-          <div className="home-hero__actions">
-            <Button to="/join" size="lg" iconRight={ArrowRight}>Join the Academy</Button>
-            <Button to="/contact" size="lg" variant="light">Ask a question</Button>
-          </div>
-        </Reveal>
-        <div className="join-band__art"><Illustration name="celebration" /></div>
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------- contact
-export function HomeContact({ contact }) {
-  if (!contact) return null;
-  const items = [
-    contact.phone && { icon: Phone, label: 'Call the academy', value: contact.phone, href: telHref(contact.phone) },
-    contact.email && { icon: Mail, label: 'Email us', value: contact.email, href: `mailto:${contact.email}` },
-    (contact.address || contact.mapLabel) && { icon: MapPin, label: 'Find us', value: contact.address || contact.mapLabel, to: '/contact' },
-  ].filter(Boolean);
-  return (
-    <section className="section contact-band" aria-labelledby="contact-title">
-      <div className="container">
-        <Reveal className="section-intro">
-          <div>
-            <Label>Contact</Label>
-            <h2 id="contact-title" className="display">Talk to us.</h2>
-          </div>
-          <p>Questions about batches, programs or registration? The academy team is happy to help.</p>
-        </Reveal>
-        <ul className="contact-tiles">
-          {items.map(({ icon: Icon, label, value, href, to }) => (
-            <li key={label}>
-              {href ? (
-                <a className="contact-tile" href={href}><Icon size={22} aria-hidden /><span className="contact-tile__label">{label}</span><span className="contact-tile__value">{value}</span></a>
-              ) : (
-                <Link className="contact-tile" to={to}><Icon size={22} aria-hidden /><span className="contact-tile__label">{label}</span><span className="contact-tile__value">{value}</span></Link>
-              )}
-            </li>
           ))}
         </ul>
       </div>

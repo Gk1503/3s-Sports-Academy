@@ -26,7 +26,7 @@ function setCanonical(href) {
 
 /**
  * Per-page SEO and social metadata for the public site.
- * Pass noindex for private pages (portal, login) so they are never indexed.
+ * Pass noindex for pages that should never be indexed (e.g. the 404 page).
  * Pass title: null for the site default title; omit it to leave the title unchanged.
  */
 export function useSeo({ title, description, path, image = DEFAULT_IMAGE, noindex = false }) {
