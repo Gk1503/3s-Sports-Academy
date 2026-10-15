@@ -12,7 +12,7 @@ This is a rebuild of https://3s-sports.vercel.app/. The original source code was
 
 | Layer | Tools |
 |---|---|
-| Frontend | React 19, Vite, React Router, TanStack Query, Axios, Lucide icons. Plain CSS with design tokens (CSS variables); animations are CSS + IntersectionObserver (no animation library). Self-hosted fonts via Fontsource (Barlow Condensed, Inter, Poppins). |
+| Frontend | React 19, Vite, React Router, TanStack Query, Axios, Lucide icons. Plain CSS with design tokens (CSS variables in `styles/tokens.css`) in the 3S Sports black, neon lime (`#ccff00`) and white identity; animations are CSS + IntersectionObserver (no animation library). Self-hosted fonts via Fontsource (Barlow Condensed, Inter, Poppins). |
 | Backend | Node 22, Express 5, Mongoose 9 (MongoDB 6+), Zod (env validation), Helmet, CORS allow-list (GET only), express-rate-limit. |
 | Tests | Backend: Node test runner + Supertest against a real MongoDB test database. Browser: `frontend/e2e/` (node:test + playwright-core driving Chrome). |
 
@@ -29,10 +29,15 @@ This is a rebuild of https://3s-sports.vercel.app/. The original source code was
 │   ├── scripts/         seed (website content), sync-indexes
 │   ├── tests/           API tests
 │   ├── app.js           express app factory
-│   └── server.js        bootstrap + graceful shutdown
+│   ├── server.js        bootstrap + graceful shutdown
+│   └── Dockerfile       container image for the API
 ├── frontend/
 │   ├── public/media/    optimised original academy photos, logo, coach portraits, videos
+│   ├── e2e/             browser tests
+│   ├── scripts/         illustrations/generate.py — draws the SVG cricket illustrations
+│   ├── vercel.json      Vercel build, SPA rewrites, cache and security headers
 │   └── src/
+│       ├── assets/      illustrations/ (generated SVGs)
 │       ├── components/  ui/ (buttons, loading/error states), public/ (website sections)
 │       ├── pages/public/ home, about, facilities, gallery, contact, legal, 404
 │       ├── layouts/     PublicLayout
@@ -62,6 +67,28 @@ npm run seed
 npm run dev:api      # http://localhost:5000
 npm run dev:web      # http://localhost:5173  (proxies /api and /uploads to the API)
 ```
+
+## Environment variables
+
+**Backend** (`backend/.env`, validated at startup by `config/env.js`):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017/3s_sports_academy` | Database connection |
+| `PORT` | `5000` | API port |
+| `CLIENT_ORIGINS` | `http://localhost:5173` | Comma-separated browser origins allowed by CORS |
+| `TRUST_PROXY` | `0` | Number of proxies in front of the app (`1` on Render); needed for correct rate limiting |
+| `UPLOAD_DIR` / `PUBLIC_UPLOAD_BASE_URL` | `uploads` / `/uploads` | Where locally stored images live and the URL they are served from |
+| `RATE_LIMIT_API` | `1000` | Requests per IP per 15 minutes |
+| `LOG_LEVEL` | `info` | Logging level |
+
+**Frontend** (`frontend/.env`):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_API_URL` | `/api` | API base URL; keep `/api` when the host proxies it, otherwise the full backend URL |
+| `VITE_DEV_API_PROXY` | `http://localhost:5000` | Dev only: where Vite proxies `/api` and `/uploads` |
+| `VITE_SITE_URL` | current origin | Site origin for canonical URLs and social sharing |
 
 ## API
 
@@ -98,6 +125,13 @@ With no admin panel, site content lives in MongoDB and is changed directly in th
 | `npm run lint` | ESLint for backend and frontend. |
 | `npm run build` | Production build of the frontend. |
 
+## Deployment
+
+- **API:** Render, using the blueprint in [render.yaml](render.yaml) (Node 22, a 5 GB disk for `UPLOAD_DIR`, `sync-indexes` run on every start). Set `MONGODB_URI` and `CLIENT_ORIGINS` in the Render dashboard. [backend/Dockerfile](backend/Dockerfile) can be used for any other container host.
+- **Frontend:** Vercel, with `frontend/` as the project root. [frontend/vercel.json](frontend/vercel.json) handles the build, rewrites client routes to `index.html`, and sets cache and security headers. Set `VITE_API_URL` to the API's URL, or proxy `/api` and `/uploads` to it.
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full steps.
+
 ## What is implemented
 
 - Cinematic homepage: hero photo slideshow (or a video when one is set in the settings), editorial sections, program tiles, a real-training mosaic, the coaching team, a framed mindset-session video, facilities and testimonials.
@@ -111,7 +145,8 @@ With no admin panel, site content lives in MongoDB and is changed directly in th
 
 - **Content is edited in the database**, not in the browser (see [Editing content](#editing-content)).
 - **Only local-disk image storage.** On hosts without a persistent disk, serve images from `frontend/public/media/` or a CDN and reference them by URL.
-- **No genuine cricket-action video exists** in the recovered media. Film real sessions (or obtain licensed footage) and set it as the hero video.
+- **No genuine cricket-action video exists** in the recovered media. `public/media/video/hero-*.mp4` is a montage made from the academy's photos and is not set as the hero video by the seed. Film real sessions (or obtain licensed footage) and set it as the hero video.
+- **Generated illustrations are not shown yet.** The SVGs in `src/assets/illustrations/` (and their styles in `home.css`) are not used by any component.
 - **Mobile performance:** the site is a client-rendered SPA; prerendering the public pages (static HTML at build time) is the next step if load time on slow networks matters.
 
 ## Content provenance
