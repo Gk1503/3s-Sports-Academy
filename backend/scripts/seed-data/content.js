@@ -52,7 +52,7 @@ export const settings = {
     { title: 'Intermediate Batch', description: 'For ages 13–17. Advanced batting, bowling drills, and field awareness.' },
     { title: 'Advanced Batch', description: 'For state/national-level players focusing on strategy, mental strength, and match simulations.' },
   ],
-  footerCredit: 'Designed by Gopalkrishnan S',
+  footerCredit: 'Designed by Nirmala Chaudhary',
 };
 
 export const programs = [
