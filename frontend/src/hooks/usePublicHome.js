@@ -1,7 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { get } from '../services/api';
+import { homeData } from '../data/siteData';
 
-/** Shared homepage/site content — fetched once and reused across public pages. */
+const RESULT = { data: homeData, isLoading: false, isError: false, error: null, refetch: () => {} };
+
+/** Site content comes from static data bundled with the frontend (no backend). */
 export function usePublicHome() {
-  return useQuery({ queryKey: ['public-home'], queryFn: async () => (await get('/public/home')).data, staleTime: 5 * 60_000 });
+  return RESULT;
 }

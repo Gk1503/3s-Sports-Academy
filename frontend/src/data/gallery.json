@@ -1,0 +1,873 @@
+{
+  "_note": "SEED DATA recovered from the original 3s-sports.vercel.app deployment. Development/initial content only.",
+  "categories": [
+    {
+      "slug": "premier-league",
+      "name": "3S Premier League",
+      "order": 1
+    },
+    {
+      "slug": "training-sessions",
+      "name": "Training Sessions",
+      "order": 2
+    },
+    {
+      "slug": "practice-matches",
+      "name": "Practice Matches",
+      "order": 3
+    },
+    {
+      "slug": "match-moments",
+      "name": "Match Moments",
+      "order": 4
+    },
+    {
+      "slug": "our-teams",
+      "name": "Our Teams",
+      "order": 5
+    },
+    {
+      "slug": "ground-facilities",
+      "name": "Ground & Facilities",
+      "order": 6
+    },
+    {
+      "slug": "wpl-practice",
+      "name": "WPL Practice Sessions",
+      "order": 7
+    },
+    {
+      "slug": "trophies-awards",
+      "name": "Trophies & Awards",
+      "order": 8
+    },
+    {
+      "slug": "mindset-sessions",
+      "name": "Mindset Sessions",
+      "order": 9
+    },
+    {
+      "slug": "events",
+      "name": "Events",
+      "order": 10
+    }
+  ],
+  "items": [
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl1.webp",
+      "thumbUrl": "/media/gallery/3spl1-thumb.webp",
+      "width": 1280,
+      "height": 720,
+      "order": 1
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl2.webp",
+      "thumbUrl": "/media/gallery/3spl2-thumb.webp",
+      "width": 720,
+      "height": 1280,
+      "order": 2
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl3.webp",
+      "thumbUrl": "/media/gallery/3spl3-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 3
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl4.webp",
+      "thumbUrl": "/media/gallery/3spl4-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 4
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl5.webp",
+      "thumbUrl": "/media/gallery/3spl5-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 5
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl6.webp",
+      "thumbUrl": "/media/gallery/3spl6-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 6
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl7.webp",
+      "thumbUrl": "/media/gallery/3spl7-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 7
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl8.webp",
+      "thumbUrl": "/media/gallery/3spl8-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 8
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl9.webp",
+      "thumbUrl": "/media/gallery/3spl9-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 9
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl10.webp",
+      "thumbUrl": "/media/gallery/3spl10-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 10
+    },
+    {
+      "caption": "3S Premier League",
+      "category": "premier-league",
+      "kind": "image",
+      "url": "/media/gallery/3spl11.webp",
+      "thumbUrl": "/media/gallery/3spl11-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 11
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/all1.webp",
+      "thumbUrl": "/media/gallery/all1-thumb.webp",
+      "width": 900,
+      "height": 1600,
+      "order": 1
+    },
+    {
+      "caption": "Practice match in progress",
+      "category": "practice-matches",
+      "kind": "image",
+      "url": "/media/gallery/all2.webp",
+      "thumbUrl": "/media/gallery/all2-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 1
+    },
+    {
+      "caption": "The practice pitch",
+      "category": "ground-facilities",
+      "kind": "image",
+      "url": "/media/gallery/all3.webp",
+      "thumbUrl": "/media/gallery/all3-thumb.webp",
+      "width": 1200,
+      "height": 1599,
+      "order": 1
+    },
+    {
+      "caption": "Batting practice in the nets",
+      "category": "training-sessions",
+      "kind": "image",
+      "url": "/media/gallery/all4.webp",
+      "thumbUrl": "/media/gallery/all4-thumb.webp",
+      "width": 1599,
+      "height": 1200,
+      "order": 1
+    },
+    {
+      "caption": "Players discussing technique",
+      "category": "training-sessions",
+      "kind": "image",
+      "url": "/media/gallery/all5.webp",
+      "thumbUrl": "/media/gallery/all5-thumb.webp",
+      "width": 1600,
+      "height": 900,
+      "order": 2
+    },
+    {
+      "caption": "Warm-up and stretching before training",
+      "category": "training-sessions",
+      "kind": "image",
+      "url": "/media/gallery/all6.webp",
+      "thumbUrl": "/media/gallery/all6-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 3
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/all7.webp",
+      "thumbUrl": "/media/gallery/all7-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 1
+    },
+    {
+      "caption": "Young players working on batting drills",
+      "category": "training-sessions",
+      "kind": "image",
+      "url": "/media/gallery/all8.webp",
+      "thumbUrl": "/media/gallery/all8-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 4
+    },
+    {
+      "caption": "Team huddle",
+      "category": "match-moments",
+      "kind": "image",
+      "url": "/media/gallery/all9.webp",
+      "thumbUrl": "/media/gallery/all9-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 1
+    },
+    {
+      "caption": "Coach briefing players before a session",
+      "category": "training-sessions",
+      "kind": "image",
+      "url": "/media/gallery/all10.webp",
+      "thumbUrl": "/media/gallery/all10-thumb.webp",
+      "width": 1600,
+      "height": 900,
+      "order": 5
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/all11.webp",
+      "thumbUrl": "/media/gallery/all11-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 1
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/all13.webp",
+      "thumbUrl": "/media/gallery/all13-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 2
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/all14.webp",
+      "thumbUrl": "/media/gallery/all14-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 1
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/all15.webp",
+      "thumbUrl": "/media/gallery/all15-thumb.webp",
+      "width": 1280,
+      "height": 629,
+      "order": 2
+    },
+    {
+      "caption": "The ground under lights",
+      "category": "ground-facilities",
+      "kind": "image",
+      "url": "/media/gallery/all16.webp",
+      "thumbUrl": "/media/gallery/all16-thumb.webp",
+      "width": 1072,
+      "height": 1056,
+      "order": 2
+    },
+    {
+      "caption": "Shadow batting drill on the ground",
+      "category": "training-sessions",
+      "kind": "image",
+      "url": "/media/gallery/practice.webp",
+      "thumbUrl": "/media/gallery/practice-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 6
+    },
+    {
+      "caption": "Coach briefing players before a session",
+      "category": "training-sessions",
+      "kind": "image",
+      "url": "/media/gallery/traning.webp",
+      "thumbUrl": "/media/gallery/traning-thumb.webp",
+      "width": 1600,
+      "height": 900,
+      "order": 7
+    },
+    {
+      "caption": "The academy ground",
+      "category": "ground-facilities",
+      "kind": "image",
+      "url": "/media/gallery/ground.webp",
+      "thumbUrl": "/media/gallery/ground-thumb.webp",
+      "width": 1600,
+      "height": 900,
+      "order": 3
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/trophywin.webp",
+      "thumbUrl": "/media/gallery/trophywin-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 2
+    },
+    {
+      "caption": "Building character \u2013 mindset session",
+      "category": "mindset-sessions",
+      "kind": "image",
+      "url": "/media/gallery/bcms1.webp",
+      "thumbUrl": "/media/gallery/bcms1-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 1
+    },
+    {
+      "caption": "Building character \u2013 mindset session",
+      "category": "mindset-sessions",
+      "kind": "image",
+      "url": "/media/gallery/bcms2.webp",
+      "thumbUrl": "/media/gallery/bcms2-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 2
+    },
+    {
+      "caption": "Building character \u2013 mindset session",
+      "category": "mindset-sessions",
+      "kind": "image",
+      "url": "/media/gallery/bcms3.webp",
+      "thumbUrl": "/media/gallery/bcms3-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 3
+    },
+    {
+      "caption": "Building character \u2013 mindset session",
+      "category": "mindset-sessions",
+      "kind": "image",
+      "url": "/media/gallery/bcms4.webp",
+      "thumbUrl": "/media/gallery/bcms4-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 4
+    },
+    {
+      "caption": "Building character \u2013 mindset session",
+      "category": "mindset-sessions",
+      "kind": "image",
+      "url": "/media/gallery/bcms5.webp",
+      "thumbUrl": "/media/gallery/bcms5-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 5
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event1.webp",
+      "thumbUrl": "/media/gallery/event1-thumb.webp",
+      "width": 1600,
+      "height": 900,
+      "order": 3
+    },
+    {
+      "caption": "Training equipment laid out before a session",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event2.webp",
+      "thumbUrl": "/media/gallery/event2-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 4
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event3.webp",
+      "thumbUrl": "/media/gallery/event3-thumb.webp",
+      "width": 1600,
+      "height": 900,
+      "order": 5
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event4.webp",
+      "thumbUrl": "/media/gallery/event4-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 6
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event5.webp",
+      "thumbUrl": "/media/gallery/event5-thumb.webp",
+      "width": 1600,
+      "height": 900,
+      "order": 7
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event6.webp",
+      "thumbUrl": "/media/gallery/event6-thumb.webp",
+      "width": 1600,
+      "height": 900,
+      "order": 8
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event9.webp",
+      "thumbUrl": "/media/gallery/event9-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 9
+    },
+    {
+      "caption": "Group photo on the turf practice area",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event10.webp",
+      "thumbUrl": "/media/gallery/event10-thumb.webp",
+      "width": 1599,
+      "height": 1200,
+      "order": 10
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/tp1.webp",
+      "thumbUrl": "/media/gallery/tp1-thumb.webp",
+      "width": 1080,
+      "height": 768,
+      "order": 3
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/tp2.webp",
+      "thumbUrl": "/media/gallery/tp2-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 4
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/tp3.webp",
+      "thumbUrl": "/media/gallery/tp3-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 5
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/tp4.webp",
+      "thumbUrl": "/media/gallery/tp4-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 6
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/tp5.webp",
+      "thumbUrl": "/media/gallery/tp5-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 7
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/tp6.webp",
+      "thumbUrl": "/media/gallery/tp6-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 8
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/tp7.webp",
+      "thumbUrl": "/media/gallery/tp7-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 9
+    },
+    {
+      "caption": "3S Sports team photo",
+      "category": "our-teams",
+      "kind": "image",
+      "url": "/media/gallery/tp8.webp",
+      "thumbUrl": "/media/gallery/tp8-thumb.webp",
+      "width": 1599,
+      "height": 1200,
+      "order": 10
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt1.webp",
+      "thumbUrl": "/media/gallery/wt1-thumb.webp",
+      "width": 1280,
+      "height": 720,
+      "order": 3
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt2.webp",
+      "thumbUrl": "/media/gallery/wt2-thumb.webp",
+      "width": 1280,
+      "height": 720,
+      "order": 4
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt8.webp",
+      "thumbUrl": "/media/gallery/wt8-thumb.webp",
+      "width": 1280,
+      "height": 720,
+      "order": 5
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt10.webp",
+      "thumbUrl": "/media/gallery/wt10-thumb.webp",
+      "width": 1280,
+      "height": 720,
+      "order": 6
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt14.webp",
+      "thumbUrl": "/media/gallery/wt14-thumb.webp",
+      "width": 720,
+      "height": 1280,
+      "order": 7
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt15.webp",
+      "thumbUrl": "/media/gallery/wt15-thumb.webp",
+      "width": 720,
+      "height": 1280,
+      "order": 8
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt17.webp",
+      "thumbUrl": "/media/gallery/wt17-thumb.webp",
+      "width": 720,
+      "height": 1280,
+      "order": 9
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl1.webp",
+      "thumbUrl": "/media/gallery/wpl1-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 2
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl2.webp",
+      "thumbUrl": "/media/gallery/wpl2-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 3
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl3.webp",
+      "thumbUrl": "/media/gallery/wpl3-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 4
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl4.webp",
+      "thumbUrl": "/media/gallery/wpl4-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 5
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl5.webp",
+      "thumbUrl": "/media/gallery/wpl5-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 6
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl6.webp",
+      "thumbUrl": "/media/gallery/wpl6-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 7
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl7.webp",
+      "thumbUrl": "/media/gallery/wpl7-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 8
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl8.webp",
+      "thumbUrl": "/media/gallery/wpl8-thumb.webp",
+      "width": 1200,
+      "height": 1599,
+      "order": 9
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl9.webp",
+      "thumbUrl": "/media/gallery/wpl9-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 10
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl10.webp",
+      "thumbUrl": "/media/gallery/wpl10-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 11
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl11.webp",
+      "thumbUrl": "/media/gallery/wpl11-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 12
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl13.webp",
+      "thumbUrl": "/media/gallery/wpl13-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 13
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl14.webp",
+      "thumbUrl": "/media/gallery/wpl14-thumb.webp",
+      "width": 864,
+      "height": 1152,
+      "order": 14
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl15.webp",
+      "thumbUrl": "/media/gallery/wpl15-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 15
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl16.webp",
+      "thumbUrl": "/media/gallery/wpl16-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "order": 16
+    },
+    {
+      "caption": "Building character \u2013 mindset session (video)",
+      "category": "mindset-sessions",
+      "kind": "video",
+      "url": "/media/gallery/bcmsvideo.mp4",
+      "thumbUrl": "/media/gallery/bcmsvideo-poster.webp",
+      "order": 6
+    },
+    {
+      "caption": "Building character \u2013 mindset session (video)",
+      "category": "mindset-sessions",
+      "kind": "video",
+      "url": "/media/gallery/bcmsvideo1.mp4",
+      "thumbUrl": "/media/gallery/bcmsvideo1-poster.webp",
+      "order": 7
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/all12.webp",
+      "thumbUrl": "/media/gallery/all12-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 11
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event7.webp",
+      "thumbUrl": "/media/gallery/event7-thumb.webp",
+      "width": 1280,
+      "height": 629,
+      "order": 12
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event8.webp",
+      "thumbUrl": "/media/gallery/event8-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 13
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event12.webp",
+      "thumbUrl": "/media/gallery/event12-thumb.webp",
+      "width": 900,
+      "height": 1600,
+      "order": 14
+    },
+    {
+      "caption": "Match action",
+      "category": "match-moments",
+      "kind": "image",
+      "url": "/media/gallery/match.webp",
+      "thumbUrl": "/media/gallery/match-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 2
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt16.webp",
+      "thumbUrl": "/media/gallery/wt16-thumb.webp",
+      "width": 720,
+      "height": 1280,
+      "order": 10
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl12.webp",
+      "thumbUrl": "/media/gallery/wpl12-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 17
+    }
+  ]
+}

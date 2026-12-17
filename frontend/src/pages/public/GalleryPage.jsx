@@ -1,21 +1,18 @@
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Images, Play } from 'lucide-react';
-import { get, mediaUrl } from '../../services/api';
+import { mediaUrl } from '../../services/api';
+import { galleryCategories, galleryItems } from '../../data/siteData';
 import { useSeo } from '../../hooks/useSeo';
 import { PageHero } from '../../components/public/Reveal';
 import { Lightbox } from '../../components/public/Lightbox';
-import { EmptyState, ErrorState, Skeleton } from '../../components/ui/Feedback';
+import { EmptyState } from '../../components/ui/Feedback';
 
 export default function GalleryPage() {
   useSeo({ title: 'Gallery', description: 'Photos from 3S Sports Cricket Academy training sessions, teams, trophies and events.', path: '/gallery' });
   const [category, setCategory] = useState('all');
   const [index, setIndex] = useState(null);
-  const cats = useQuery({ queryKey: ['gallery-cats'], queryFn: async () => (await get('/gallery/categories/public')).data, staleTime: 5 * 60_000 });
-  const items = useQuery({ queryKey: ['gallery-public'], queryFn: async () => (await get('/gallery/public')).data, staleTime: 5 * 60_000 });
-
-  const all = useMemo(() => items.data || [], [items.data]);
-  const categories = useMemo(() => (cats.data || []).filter((c) => all.some((i) => i.category?._id === c._id)), [cats.data, all]);
+  const all = galleryItems;
+  const categories = useMemo(() => galleryCategories.filter((c) => all.some((i) => i.category?._id === c._id)), [all]);
   const visible = useMemo(() => (category === 'all' ? all : all.filter((i) => i.category?._id === category)), [all, category]);
 
   return (
@@ -31,13 +28,7 @@ export default function GalleryPage() {
               ))}
             </div>
           )}
-          {items.isLoading && (
-            <div className="gallery-grid">
-              {Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} height={160 + (i % 3) * 60} radius={12} style={{ marginBottom: 12 }} />)}
-            </div>
-          )}
-          {items.isError && <ErrorState error={items.error} onRetry={items.refetch} />}
-          {!items.isLoading && !items.isError && visible.length === 0 && <EmptyState icon={Images} title="No photos in this category yet" />}
+          {visible.length === 0 && <EmptyState icon={Images} title="No photos in this category yet" />}
           <div className="gallery-grid">
             {visible.map((g, i) => (
               <button key={g._id} type="button" className="gallery-item" onClick={() => setIndex(i)} aria-label={`Open ${g.kind === 'video' ? 'video' : 'photo'}: ${g.caption || g.category?.name || ''}`}>
