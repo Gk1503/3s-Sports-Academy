@@ -173,3 +173,94 @@
 /* Links inside running text are underlined, not identified by colour alone (WCAG 1.4.1). */
 .site p a:not(.btn),
 .site label a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- Cricket-ball cursor (mouse users only; see components/public/CricketCursor.jsx) ---- */
+html.has-cricket-cursor,
+html.has-cricket-cursor a,
+html.has-cricket-cursor button,
+html.has-cricket-cursor [role='button'],
+html.has-cricket-cursor label,
+html.has-cricket-cursor select { cursor: none; }
+html.has-cricket-cursor input:not([type='checkbox']):not([type='radio']):not([type='submit']),
+html.has-cricket-cursor textarea { cursor: text; }
+
+.cricket-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+.cricket-cursor[data-visible='true'] { opacity: 1; }
+.cricket-cursor[data-state='text'] { opacity: 0; }
+.cricket-cursor__ball {
+  display: block;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+  transition: scale 0.18s ease;
+}
+.cricket-cursor[data-state='link'] .cricket-cursor__ball { scale: 1.45; filter: drop-shadow(0 0 8px #ccff00); }
+.cricket-cursor[data-pressed='true'] .cricket-cursor__ball { scale: 0.8; }
+@media (hover: none), (pointer: coarse) { .cricket-cursor { display: none; } }
+
+/* ---------- Navigation: white bar, big logo, serif wordmark matching the logo artwork ---------- */
+.nav__cta { display: none; }
+.site .nav,
+.site .nav--scrolled,
+.site .nav--overlay { background: #fff; backdrop-filter: none; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08); }
+.site .nav--scrolled { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14); }
+.site .nav .brand__logo { background: transparent; box-shadow: none; padding: 0; border: 0; border-radius: 0; object-fit: contain; }
+/* Wordmark: same serif lettering as the logo ("3s Sports" in its red, "CRICKET" in bold black serif). */
+.site .brand__text { color: #111; line-height: 1.05; gap: 0.15rem; }
+.site .brand__text .brand__name { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-weight: 800; font-size: 1.7rem; letter-spacing: 0.01em; text-transform: none; color: #c4161c; }
+.site .brand__text .brand__name span { color: #c4161c; }
+.site .brand__text .brand__sub { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; color: #111; }
+.site .nav__link { color: #111; }
+.site .nav__link:hover { color: #000; background: rgba(0, 0, 0, 0.06); }
+.site .nav__link.active { color: #000; }
+.site .nav__toggle { border-color: rgba(0, 0, 0, 0.25); color: #111; }
+.site .nav .brand__logo { width: auto; height: 76px; }
+.site .nav { transition: transform 0.35s var(--ease), box-shadow 0.3s var(--ease); }
+.site .nav--hidden { transform: translateY(-110%); box-shadow: none; }
+@media (max-width: 520px) { .site .nav .brand__text .brand__sub { display: none; } .site .nav .brand__text .brand__name { font-size: 1.4rem; } }
+/* Bar is opaque now, so the hero starts below it instead of sliding underneath. */
+.site .home-hero { margin-top: 0; }
+
+@media (min-width: 1101px) {
+  .site { --nav-h: 112px; }
+  .site .nav__inner { height: var(--nav-h); align-items: center; }
+  .site .nav__inner > .brand { gap: 0.9rem; }
+  .site .nav .brand__logo { width: auto; height: 100px; transition: transform 0.3s var(--ease), height 0.3s var(--ease); }
+  .site .nav .brand:hover .brand__logo { transform: rotate(-3deg) scale(1.04); }
+  .site .nav--scrolled .brand__logo { height: 84px; }
+  .site .nav .brand__text { display: none; }
+  .site .nav__links { gap: 0.25rem; padding: 0.35rem; border-radius: 999px; background: #f3f3f0; border: 1px solid rgba(0, 0, 0, 0.08); }
+  .site .nav__link { min-height: 44px; padding: 0.35rem 1.25rem; border-radius: 999px; transition: color 0.2s, background 0.2s, transform 0.2s; }
+  .site .nav__link:hover { transform: translateY(-1px); }
+  .site .nav__link.active { background: var(--lime-500); color: #000; }
+  .site .nav__link.active::after { display: none; }
+  .site .nav__cta {
+    display: inline-flex; align-items: center; justify-self: end;
+    min-height: 48px; padding: 0 1.6rem; border-radius: 999px;
+    background: #111; color: var(--lime-500);
+    font-family: var(--font-sport); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+  }
+  .site .nav__cta:hover { transform: translateY(-2px); background: #000; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+}
+@media (min-width: 1280px) { .site .nav .brand__text { display: flex; } }
+
+/* Footer is dark: keep its wordmark light (the navbar wordmark is dark-on-white). */
+.site .footer .brand__text .brand__name,
+.site .footer .brand__text .brand__name span { color: var(--lime-500); }
+.site .footer .brand__text .brand__sub { color: #e5e5e5; }
+
+/* The navbar is now an opaque bar above the hero, so the hero fills the rest of the viewport. */
+.site .home-hero { min-height: max(620px, calc(100svh - var(--nav-h))); }
+.site .home-hero__content { padding-top: 3rem; padding-bottom: clamp(9rem, 17vh, 11rem); }
+@media (max-width: 1100px) { .site .home-hero { min-height: max(620px, calc(100svh - 92px)); } }

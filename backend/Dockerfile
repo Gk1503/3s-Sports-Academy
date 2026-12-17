@@ -6,6 +6,6 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY . .
 RUN mkdir -p uploads && chown -R node:node /app
 USER node
-EXPOSE 5000
-HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1:${PORT:-5000}/api/health || exit 1
+EXPOSE 5600
+HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1:${PORT:-5600}/api/health || exit 1
 CMD ["node", "server.js"]

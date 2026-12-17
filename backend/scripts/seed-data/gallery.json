@@ -798,6 +798,76 @@
       "url": "/media/gallery/bcmsvideo1.mp4",
       "thumbUrl": "/media/gallery/bcmsvideo1-poster.webp",
       "order": 7
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/all12.webp",
+      "thumbUrl": "/media/gallery/all12-thumb.webp",
+      "width": 1280,
+      "height": 960,
+      "order": 11
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event7.webp",
+      "thumbUrl": "/media/gallery/event7-thumb.webp",
+      "width": 1280,
+      "height": 629,
+      "order": 12
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event8.webp",
+      "thumbUrl": "/media/gallery/event8-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 13
+    },
+    {
+      "caption": "Academy event",
+      "category": "events",
+      "kind": "image",
+      "url": "/media/gallery/event12.webp",
+      "thumbUrl": "/media/gallery/event12-thumb.webp",
+      "width": 900,
+      "height": 1600,
+      "order": 14
+    },
+    {
+      "caption": "Match action",
+      "category": "match-moments",
+      "kind": "image",
+      "url": "/media/gallery/match.webp",
+      "thumbUrl": "/media/gallery/match-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "order": 2
+    },
+    {
+      "caption": "Trophy and award presentation",
+      "category": "trophies-awards",
+      "kind": "image",
+      "url": "/media/gallery/wt16.webp",
+      "thumbUrl": "/media/gallery/wt16-thumb.webp",
+      "width": 720,
+      "height": 1280,
+      "order": 10
+    },
+    {
+      "caption": "Academy players at a WPL practice session",
+      "category": "wpl-practice",
+      "kind": "image",
+      "url": "/media/gallery/wpl12.webp",
+      "thumbUrl": "/media/gallery/wpl12-thumb.webp",
+      "width": 960,
+      "height": 1280,
+      "order": 17
     }
   ]
 }

@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from '../components/public/Navbar';
 import { Footer } from '../components/public/Footer';
+import { CricketCursor } from '../components/public/CricketCursor';
 import { IntroGate } from '../components/public/IntroGate';
 import { PageLoader } from '../components/ui/Feedback';
 
@@ -40,6 +41,7 @@ export default function PublicLayout() {
       </main>
       <Footer />
       <IntroGate />
+      <CricketCursor />
     </div>
   );
 }

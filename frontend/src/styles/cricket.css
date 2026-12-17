@@ -1,0 +1,154 @@
+/* Cricket decoration + effects shared by Home and About (components/public/CricketArt.jsx). */
+/* ================= Cricket effects ================= */
+/* Hero: ball bounces down the pitch and knocks the bails off (8s loop). */
+.ab-hero__inner { padding-bottom: clamp(9rem, 18vw, 12rem); position: relative; z-index: 1; }
+.ab-pitch { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; container-type: inline-size; pointer-events: none; z-index: 1; overflow: hidden; }
+.ab-pitch__crease { position: absolute; left: 0; right: 0; bottom: 18px; height: 3px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0 22px, transparent 22px 34px); }
+.ab-pitch__ball { position: absolute; left: 0; bottom: 18px; width: 40px; height: 40px; opacity: 0; animation: ab-roll 8s linear infinite; }
+.ab-pitch__bounce { width: 100%; height: 100%; animation: ab-bounce 0.9s cubic-bezier(0.3, 0.6, 0.5, 1) infinite alternate; }
+.ab-pitch__spin { display: block; width: 100%; height: 100%; animation: ab-spin 0.7s linear infinite; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); }
+.ab-pitch__shadow { position: absolute; left: 6px; right: 6px; bottom: -6px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, 0.35); filter: blur(2px); animation: ab-shadow 0.9s ease-in infinite alternate; }
+.ab-pitch__stumps { position: absolute; right: clamp(1.5rem, 6vw, 6rem); bottom: 14px; height: 104px; width: auto; animation: ab-shake 8s linear infinite; transform-origin: bottom center; }
+.stumps__bail { transform-box: fill-box; transform-origin: center; animation: ab-bail-l 8s ease-out infinite; }
+.stumps__bail--r { animation-name: ab-bail-r; }
+@keyframes ab-roll {
+  0% { transform: translateX(0); opacity: 0; }
+  4% { opacity: 1; }
+  62% { transform: translateX(calc(100cqw - clamp(1.5rem, 6vw, 6rem) - 100px)); opacity: 1; }
+  72% { transform: translateX(calc(100cqw - clamp(1.5rem, 6vw, 6rem) - 40px)); opacity: 0; }
+  100% { transform: translateX(calc(100cqw - clamp(1.5rem, 6vw, 6rem) - 40px)); opacity: 0; }
+}
+@keyframes ab-bounce { from { transform: translateY(0); } to { transform: translateY(-70px); animation-timing-function: ease-out; } }
+@keyframes ab-shadow { from { transform: scale(1); opacity: 0.5; } to { transform: scale(0.5); opacity: 0.15; } }
+@keyframes ab-shake { 0%, 61% { transform: none; } 63% { transform: rotate(3deg); } 65% { transform: rotate(-3deg); } 67% { transform: rotate(1.5deg); } 70%, 100% { transform: none; } }
+@keyframes ab-bail-l { 0%, 62% { transform: none; opacity: 1; } 80% { transform: translate(-60px, -70px) rotate(-340deg); opacity: 1; } 90% { transform: translate(-90px, 30px) rotate(-500deg); opacity: 0; } 91%, 97% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ab-bail-r { 0%, 62% { transform: none; opacity: 1; } 80% { transform: translate(50px, -90px) rotate(300deg); opacity: 1; } 90% { transform: translate(80px, 20px) rotate(520deg); opacity: 0; } 91%, 97% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* Vision / mission watermark art */
+.ab-vm__art { position: absolute; right: -14px; bottom: -18px; width: 130px; height: auto; opacity: 0.18; transition: transform 0.6s var(--ease), opacity 0.4s; pointer-events: none; }
+.ab-vm__art--ball { width: 150px; }
+.ab-vm__card:hover .ab-vm__art { opacity: 0.4; transform: rotate(-12deg) scale(1.12); }
+.ab-vm__art .stumps__bail { animation: none; }
+.ab-vm__card:hover .stumps__bail--l { transform: translate(-6px, -14px) rotate(-30deg); transition: transform 0.5s var(--ease); }
+.ab-vm__card:hover .stumps__bail--r { transform: translate(6px, -18px) rotate(30deg); transition: transform 0.5s var(--ease); }
+
+/* Stats band: pitch crease lines + slowly spinning balls */
+.ab-stats { position: relative; overflow: hidden; background-image: linear-gradient(90deg, transparent calc(50% - 1px), rgba(10, 42, 29, 0.12) 0 calc(50% + 1px), transparent 0), repeating-linear-gradient(0deg, transparent 0 46px, rgba(10, 42, 29, 0.06) 46px 48px); }
+.ab-stats__grid { position: relative; z-index: 1; }
+.ab-stats__ball { position: absolute; width: 150px; height: 150px; opacity: 0.2; animation: ab-spin 18s linear infinite; pointer-events: none; }
+.ab-stats__ball--a { left: -40px; top: -40px; }
+.ab-stats__ball--b { right: -30px; bottom: -50px; width: 190px; height: 190px; animation-direction: reverse; }
+@keyframes ab-spin { to { transform: rotate(360deg); } }
+
+/* Seam divider */
+.ab-seam { display: flex; align-items: center; gap: 1rem; padding-block: 0; background: transparent; margin-block: -1px; }
+.ab-seam--dark { background: #fff; }
+.ab-seam__line { flex: 1; height: 14px; background: repeating-linear-gradient(90deg, #c4161c 0 12px, transparent 12px 20px); -webkit-mask: linear-gradient(#000 0 0) center / 100% 3px no-repeat; mask: linear-gradient(#000 0 0) center / 100% 3px no-repeat; opacity: 0.8; }
+.ab-seam__ball { width: 44px; height: 44px; animation: ab-spin 10s linear infinite; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25)); }
+.ab-seam { padding-block: 1.2rem; }
+
+/* CTA: bat swing -> six over the rope */
+.ab-six { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ab-six__bat { position: absolute; left: clamp(1rem, 7vw, 7rem); bottom: -20px; height: 220px; width: auto; transform-origin: 50% 8%; transform: rotate(-70deg); animation: ab-swing 5s ease-in-out infinite; }
+.ab-six__ball { position: absolute; left: clamp(4rem, 14vw, 13rem); bottom: 90px; width: 38px; height: 38px; opacity: 0; animation: ab-six-ball 5s ease-out infinite; }
+.ab-six__text { position: absolute; right: clamp(1rem, 8vw, 9rem); top: 18%; font-family: var(--font-sport); font-weight: 800; font-size: clamp(3rem, 8vw, 6.5rem); color: var(--lime-500); letter-spacing: 0.04em; transform: scale(0) rotate(-12deg); opacity: 0; animation: ab-six-text 5s ease-out infinite; text-shadow: 0 0 30px rgba(204, 255, 0, 0.5); }
+@keyframes ab-swing { 0%, 8% { transform: rotate(-70deg); } 14% { transform: rotate(35deg); } 30%, 100% { transform: rotate(-70deg); } }
+@keyframes ab-six-ball { 0%, 12% { opacity: 0; transform: translate(0, 0) scale(1); } 14% { opacity: 1; transform: translate(0, 0) scale(1); } 45% { opacity: 1; transform: translate(34vw, -48vh) scale(0.55); } 60%, 100% { opacity: 0; transform: translate(60vw, -30vh) scale(0.25); } }
+@keyframes ab-six-text { 0%, 38% { transform: scale(0) rotate(-12deg); opacity: 0; } 46% { transform: scale(1.2) rotate(-6deg); opacity: 1; } 52%, 80% { transform: scale(1) rotate(-6deg); opacity: 1; } 92%, 100% { transform: scale(0.9) rotate(-6deg); opacity: 0; } }
+@media (max-width: 700px) { .ab-six__bat { height: 150px; } .ab-six__text { top: 6%; } .ab-pitch__stumps { height: 80px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ab-pitch__ball, .ab-pitch__bounce, .ab-pitch__spin, .ab-pitch__shadow, .ab-pitch__stumps, .stumps__bail, .ab-stats__ball, .ab-seam__ball, .ab-six__bat, .ab-six__ball, .ab-six__text { animation: none; }
+  .ab-pitch__ball, .ab-six__ball { opacity: 0; } .ab-six__text { opacity: 1; transform: rotate(-6deg); }
+}
+
+/* CTA */
+.ab-cta { background: #0a2a1d; color: #fff; text-align: center; padding-block: clamp(3.5rem, 7vw, 6rem); position: relative; overflow: hidden; }
+.ab-cta::before { content: ''; position: absolute; left: 50%; top: -40%; width: 900px; height: 600px; translate: -50% 0; background: radial-gradient(circle, rgba(204, 255, 0, 0.18), transparent 65%); }
+.ab-cta__inner { position: relative; }
+.ab-cta h2 { font-family: var(--font-sport); font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem); line-height: 1; margin: 0 0 0.8rem; color: #fff; }
+.ab-cta h2 em { color: var(--lime-500); }
+.ab-cta p { color: #cfe3d8; margin: 0 0 1.8rem; font-size: var(--fs-lg); }
+.ab-cta__btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 56px; padding: 0 2rem; border-radius: 999px; background: var(--lime-500); color: #000; font-family: var(--font-sport); font-weight: 700; font-size: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; transition: transform 0.2s var(--ease), box-shadow 0.2s; }
+.ab-cta__btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(204, 255, 0, 0.35); }
+
+
+/* ---- Shared helpers (used on Home + About) ---- */
+.cricket-art-host { position: relative; overflow: hidden; }
+.ab-seam--ink { background: #0a0a0a; }
+.ab-seam--green { background: #07301f; }
+.ab-seam--light { background: #fff; }
+.ab-seam--paper { background: #f4f4f4; }
+.ab-pitch--hero .ab-pitch__crease { opacity: 0.45; }
+
+/* Ball whizzing across with a comet trail */
+.cricket-flyby { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
+.cricket-flyby__ball { position: absolute; left: -80px; top: 22%; width: 34px; height: 34px; opacity: 0; animation: cr-fly 11s ease-in infinite 2s; }
+.cricket-flyby__ball svg { display: block; width: 100%; height: 100%; animation: ab-spin 0.5s linear infinite; }
+.cricket-flyby__ball::before { content: ''; position: absolute; right: 70%; top: 50%; width: 220px; height: 8px; translate: 0 -50%; border-radius: 8px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55)); filter: blur(2px); }
+@keyframes cr-fly {
+  0% { transform: translate(0, 40px) rotate(-8deg); opacity: 0; }
+  3% { opacity: 1; }
+  14% { transform: translate(110vw, -90px) rotate(-8deg); opacity: 1; }
+  15%, 100% { transform: translate(110vw, -90px); opacity: 0; }
+}
+
+/* Crossed bats + ball (corner decoration) */
+.cricket-bats { position: absolute; right: clamp(0.5rem, 4vw, 5rem); bottom: clamp(-30px, -2vw, 0px); width: clamp(150px, 20vw, 280px); aspect-ratio: 1; pointer-events: none; opacity: 0.22; transition: opacity 0.4s; }
+.cricket-bats .cricket-bats__b { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; transform-origin: 50% 100%; }
+.cricket-bats__b--l { transform: translateX(-50%) rotate(-28deg); animation: cr-sway-l 7s ease-in-out infinite; }
+.cricket-bats__b--r { transform: translateX(-50%) rotate(28deg); animation: cr-sway-r 7s ease-in-out infinite; }
+.cricket-bats__ball { position: absolute; left: 50%; bottom: 8%; width: 22%; translate: -50% 0; animation: ab-spin 12s linear infinite; }
+@keyframes cr-sway-l { 50% { transform: translateX(-50%) rotate(-33deg); } }
+@keyframes cr-sway-r { 50% { transform: translateX(-50%) rotate(33deg); } }
+
+/* Ball dropping and bouncing on the spot, with stumps beside it */
+.cricket-drop { position: absolute; left: clamp(0.5rem, 3vw, 4rem); bottom: 28px; width: 120px; height: 220px; pointer-events: none; opacity: 0.9; }
+.cricket-drop__ball { position: absolute; left: 50%; bottom: 0; width: 44px; height: 44px; margin-left: -22px; animation: cr-drop 1.6s cubic-bezier(0.33, 0, 0.66, 0.33) infinite alternate; }
+.cricket-drop__ball svg { width: 100%; height: 100%; animation: ab-spin 1.6s linear infinite; }
+.cricket-drop__shadow { position: absolute; left: 50%; bottom: -8px; width: 44px; height: 9px; margin-left: -22px; border-radius: 50%; background: rgba(0, 0, 0, 0.25); filter: blur(2px); animation: cr-drop-shadow 1.6s ease-in infinite alternate; }
+@keyframes cr-drop { from { transform: translateY(-170px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); } to { transform: translateY(0); } }
+@keyframes cr-drop-shadow { from { transform: scale(0.5); opacity: 0.1; } to { transform: scale(1); opacity: 0.5; } }
+@media (max-width: 900px) { .cricket-drop, .cricket-bats { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cricket-flyby__ball, .cricket-bats__b--l, .cricket-bats__b--r, .cricket-bats__ball, .cricket-drop__ball, .cricket-drop__shadow, .cricket-drop__ball svg { animation: none; } .cricket-flyby { display: none; } }
+.cricket-stumps-deco { position: absolute; right: clamp(0.5rem, 4vw, 5rem); bottom: 20px; height: 170px; width: auto; opacity: 0.9; pointer-events: none; animation: cr-stump-wobble 3.2s ease-in-out infinite; transform-origin: bottom center; }
+.cricket-stumps-deco .stumps__bail { animation: cr-bail-hop 3.2s ease-in-out infinite; }
+.cricket-stumps-deco .stumps__bail--r { animation-delay: 0.15s; }
+@keyframes cr-stump-wobble { 0%, 40%, 100% { transform: none; } 45% { transform: rotate(2deg); } 50% { transform: rotate(-2deg); } 55% { transform: none; } }
+@keyframes cr-bail-hop { 0%, 40%, 100% { transform: none; } 48% { transform: translateY(-10px) rotate(-12deg); } 56% { transform: none; } }
+@media (max-width: 900px) { .cricket-stumps-deco { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cricket-stumps-deco, .cricket-stumps-deco .stumps__bail { animation: none; } }
+
+.ab-cta h2 em { font-style: normal; color: var(--lime-500); }
+
+/* Phones: keep the pitch scene clear of the hero text */
+@keyframes ab-bounce-sm { from { transform: translateY(0); } to { transform: translateY(-36px); animation-timing-function: ease-out; } }
+@media (max-width: 700px) {
+  .ab-pitch { height: 100px; }
+  .ab-pitch__bounce { animation-name: ab-bounce-sm; }
+  .ab-pitch__ball { width: 32px; height: 32px; }
+  .ab-pitch__stumps { height: 70px; }
+}
+
+/* ---- Pitch strip (bottom of "Inside a 3S session") ---- */
+.section.cricket-art-host { padding-bottom: 210px; }
+.pstrip { --pad: clamp(1rem, 8vw, 7rem); position: absolute; left: 0; right: 0; bottom: 0; height: 150px; container-type: inline-size; pointer-events: none; overflow: hidden; }
+.pstrip__grass { position: absolute; inset: 44px 0 0 0; background: repeating-linear-gradient(90deg, #3f9140 0 48px, #378535 48px 96px); border-top: 4px solid #2b6e2d; }
+.pstrip__grass::before { content: ''; position: absolute; left: 0; right: 0; top: -44px; height: 40px; background: linear-gradient(180deg, transparent, rgba(63, 145, 64, 0.18)); }
+.pstrip__pitch { position: absolute; left: calc(var(--pad) - 10px); right: calc(var(--pad) - 10px); bottom: 20px; height: 48px; background: linear-gradient(180deg, #d9bd86, #c7a465); border-radius: 4px; box-shadow: inset 0 0 0 2px rgba(120, 90, 40, 0.25); }
+.pstrip__crease { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; }
+.pstrip__crease--l { left: 46px; } .pstrip__crease--r { right: 46px; }
+.pstrip__line { position: absolute; left: 46px; right: 46px; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.7) 0 14px, transparent 14px 26px); }
+.pstrip__stumps { position: absolute; bottom: 44px; height: 92px; width: auto; filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.3)); transform-origin: bottom center; }
+.pstrip__stumps--l { left: var(--pad); } .pstrip__stumps--l .stumps__bail { animation: none; }
+.pstrip__stumps--r { right: var(--pad); animation: ab-shake 8s linear infinite; }
+.pstrip__ball { position: absolute; left: calc(var(--pad) + 54px); bottom: 48px; width: 34px; height: 34px; opacity: 0; animation: ps-roll 8s linear infinite; }
+.pstrip__ball .ab-pitch__shadow { bottom: -8px; }
+@keyframes ps-roll {
+  0% { transform: translateX(0); opacity: 0; }
+  4% { opacity: 1; }
+  62% { transform: translateX(calc(100cqw - 2 * var(--pad) - 130px)); opacity: 1; }
+  72% { transform: translateX(calc(100cqw - 2 * var(--pad) - 70px)); opacity: 0; }
+  100% { transform: translateX(calc(100cqw - 2 * var(--pad) - 70px)); opacity: 0; }
+}
+@media (max-width: 700px) { .pstrip { height: 120px; } .pstrip__stumps { height: 70px; } .pstrip__ball { width: 28px; height: 28px; } .section.cricket-art-host { padding-bottom: 170px; } }
+@media (prefers-reduced-motion: reduce) { .pstrip__ball, .pstrip__stumps--r { animation: none; } .pstrip__ball { opacity: 0; } }

@@ -1,6 +1,8 @@
 import { usePublicHome } from '../../hooks/usePublicHome';
 import { useSeo } from '../../hooks/useSeo';
 import { ErrorState } from '../../components/ui/Feedback';
+import { JoinCta, SeamDivider } from '../../components/public/CricketArt';
+import { CricketGame } from '../../components/public/CricketGame';
 import { TestimonialsSection } from '../../components/public/sections';
 import {
   HomeHero, HomeIntro, HomePrograms, HomeExperience, HomeReel, HomeCoaches, HomeFacilities,
@@ -23,13 +25,18 @@ export default function HomePage() {
         </div>
       )}
       <HomeIntro settings={d.settings} />
+      <SeamDivider tone="green" />
       <HomePrograms programs={d.programs} loading={isLoading} />
       <HomeExperience />
+      <SeamDivider tone="light" />
       <HomeCoaches coaches={d.coaches} mentor={d.settings?.mentor} loading={isLoading} />
       <HomeReel settings={d.settings} />
+      <SeamDivider tone="paper" />
       <HomeFacilities facilities={d.facilities} />
       {/* Only testimonials with confirmed consent are returned by the API. */}
       <TestimonialsSection testimonials={d.testimonials} />
+      <CricketGame />
+      <JoinCta />
     </>
   );
 }

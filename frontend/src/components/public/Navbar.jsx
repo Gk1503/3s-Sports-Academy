@@ -13,7 +13,7 @@ export const NAV_LINKS = [
 export function Brand({ light = true, showText = true }) {
   return (
     <Link to="/" className="brand">
-      <img src="/media/brand/logo-192.png" alt="" className="brand__logo" width="76" height="76" />
+      <img src="/media/brand/logo-nav.png" alt="3S Sports Cricket Academy logo" className="brand__logo" width="434" height="480" />
       {showText ? (
         <span className="brand__text" style={light ? undefined : { color: 'var(--ink-800)' }}>
           <span className="brand__name">3S <span>SPORTS</span></span>{' '}
@@ -30,10 +30,20 @@ export function Brand({ light = true, showText = true }) {
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // Slide away while scrolling down, come back on any scroll up (or near the top).
+      if (y < 120) setHidden(false);
+      else if (y > last + 6) setHidden(true);
+      else if (y < last - 6) setHidden(false);
+      last = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -50,10 +60,11 @@ export function Navbar() {
   }, [open]);
 
   return (
-    // On the homepage the bar sits transparently over the hero video until the visitor scrolls.
-    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${pathname === '/' && !scrolled ? 'nav--overlay' : ''}`}>
+    <>
+    {/* On the homepage the bar sits transparently over the hero video until the visitor scrolls. */}
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${hidden && !open ? 'nav--hidden' : ''} ${pathname === '/' && !scrolled ? 'nav--overlay' : ''}`}>
       <div className="container nav__inner">
-        <Brand showText={false} />
+        <Brand />
         <nav aria-label="Main">
           <ul className="nav__links">
             {NAV_LINKS.map((l) => (
@@ -63,11 +74,14 @@ export function Navbar() {
             ))}
           </ul>
         </nav>
+        <Link to="/contact" className="nav__cta">Join Now</Link>
         <button type="button" className="nav__toggle" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
           <Menu size={22} />
         </button>
       </div>
-      {open && (
+    </header>
+    {/* The drawer lives outside <header>: the header's backdrop-filter would otherwise trap its fixed positioning. */}
+    {open && (
           <>
             <div className="drawer-backdrop drawer-backdrop--anim" onClick={() => setOpen(false)} />
             <nav id="mobile-menu" className="drawer drawer--anim" aria-label="Mobile">
@@ -81,6 +95,6 @@ export function Navbar() {
             </nav>
           </>
         )}
-    </header>
+    </>
   );
 }

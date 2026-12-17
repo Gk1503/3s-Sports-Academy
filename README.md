@@ -64,7 +64,7 @@ cp frontend/.env.example frontend/.env
 npm run seed
 
 # Run (two terminals)
-npm run dev:api      # http://localhost:5000
+npm run dev:api      # http://localhost:5600
 npm run dev:web      # http://localhost:5173  (proxies /api and /uploads to the API)
 ```
 
@@ -75,7 +75,7 @@ npm run dev:web      # http://localhost:5173  (proxies /api and /uploads to the 
 | Variable | Default | Purpose |
 |---|---|---|
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/3s_sports_academy` | Database connection |
-| `PORT` | `5000` | API port |
+| `PORT` | `5600` | API port |
 | `CLIENT_ORIGINS` | `http://localhost:5173` | Comma-separated browser origins allowed by CORS |
 | `TRUST_PROXY` | `0` | Number of proxies in front of the app (`1` on Render); needed for correct rate limiting |
 | `UPLOAD_DIR` / `PUBLIC_UPLOAD_BASE_URL` | `uploads` / `/uploads` | Where locally stored images live and the URL they are served from |
@@ -87,7 +87,7 @@ npm run dev:web      # http://localhost:5173  (proxies /api and /uploads to the 
 | Variable | Default | Purpose |
 |---|---|---|
 | `VITE_API_URL` | `/api` | API base URL; keep `/api` when the host proxies it, otherwise the full backend URL |
-| `VITE_DEV_API_PROXY` | `http://localhost:5000` | Dev only: where Vite proxies `/api` and `/uploads` |
+| `VITE_DEV_API_PROXY` | `http://localhost:5600` | Dev only: where Vite proxies `/api` and `/uploads` |
 | `VITE_SITE_URL` | current origin | Site origin for canonical URLs and social sharing |
 
 ## API

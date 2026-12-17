@@ -16,6 +16,8 @@ import '@fontsource/barlow-condensed/latin-800.css';
 import '@fontsource/poppins/latin-500.css';
 import '@fontsource/poppins/latin-600.css';
 import '@fontsource/poppins/latin-700.css';
+import '@fontsource/playfair-display/latin-700.css';
+import '@fontsource/playfair-display/latin-800.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/ui.css';

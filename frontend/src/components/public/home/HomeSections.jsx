@@ -6,19 +6,19 @@ import { HeroVideo, VideoPanel } from '../HeroVideo';
 import { HeroSlideshow } from '../HeroSlideshow';
 import { mediaUrl } from '../../../services/api';
 import { responsive } from '../../../utils/media';
+import { CrossedBats, FlyBy, PitchScene, PitchStrip } from '../CricketArt';
 
 // Landscape (16:9) photos so they fill a desktop screen without being zoomed or cropped.
 const HERO_SLIDES = [
-  '/media/video/hero-poster-desktop.webp',
+  '/media/gallery/wt1.webp',
   '/media/gallery/ground.webp',
+  '/media/gallery/wt2.webp',
   '/media/gallery/3spl1.webp',
-  '/media/gallery/all10.webp',
   '/media/gallery/event5.webp',
-  '/media/gallery/wt10.webp',
-  '/media/gallery/all5.webp',
+  '/media/gallery/wt8.webp',
 ];
-// Portrait version of the first photo for phones (keep in sync with the preloads in index.html).
-const HERO_MOBILE_FIRST = '/media/video/hero-poster-mobile.webp';
+// First photo on phones too (cropped to fill); keep in sync with the preloads in index.html.
+const HERO_MOBILE_FIRST = '/media/gallery/wt1.webp';
 const FALLBACK_TITLE = 'Build your game. Own your future.';
 const FALLBACK_LEDE = 'Develop your skills, strengthen your mindset, and take your cricket journey to the next level with 3S Sports Cricket Academy.';
 
@@ -65,6 +65,8 @@ export function HomeHero({ settings }) {
           <Button href="#programs" size="lg" variant="light">Explore our programs</Button>
         </div>
       </div>
+      <FlyBy />
+      <PitchScene hero />
       <a href="#intro" className="home-hero__scroll" aria-label="Scroll to introduction">
         <span>Scroll</span>
         <ChevronDown size={18} aria-hidden />
@@ -77,25 +79,42 @@ export function HomeHero({ settings }) {
 export function HomeIntro({ settings }) {
   const about = settings?.about || {};
   return (
-    <section className="section section--paper" id="intro" aria-labelledby="intro-title">
+    <section className="section section--ink home-intro-section" id="intro" aria-labelledby="intro-title">
+      <CrossedBats />
       <div className="container home-intro">
-        <Reveal className="home-intro__text">
-          <Label>About the academy</Label>
-          <h2 id="intro-title" className="display">Where talent meets discipline.</h2>
-          {about.intro ? <p className="home-intro__lead">{about.intro}</p> : <Skeleton height={110} />}
-          <dl className="home-intro__pillars">
-            {about.vision && (<div><dt>Vision</dt><dd>{about.vision}</dd></div>)}
-            {about.mission && (<div><dt>Mission</dt><dd>{about.mission}</dd></div>)}
-          </dl>
-          <Button to="/about" variant="outline" iconRight={ArrowRight}>About 3S Sports</Button>
-        </Reveal>
-        <div className="home-intro__art">
-          <div className="home-intro__panel">
-            <img src={mediaUrl('/media/site/batter-sketch.webp')} alt="" className="home-intro__sketch" loading="lazy" decoding="async" width="1038" height="1158" />
+        <Reveal className="home-intro__head">
+          <div>
+            <Label light>About the academy</Label>
+            <h2 id="intro-title" className="display">Where talent meets <span className="home-intro__accent">discipline.</span></h2>
           </div>
-          <Reveal className="home-intro__photo" delay={0.15}>
-            <img {...responsive('/media/site/about-training.webp')} sizes="(max-width: 900px) 58vw, 26vw" alt="A 3S Sports coach briefing players before a session" loading="lazy" decoding="async" width="1800" height="1013" />
+          <div className="home-intro__side">
+            {about.intro ? <p className="home-intro__lead">{about.intro}</p> : <Skeleton height={110} />}
+            <Button to="/about" variant="light" iconRight={ArrowRight}>About 3S Sports</Button>
+          </div>
+        </Reveal>
+        <div className="home-intro__grid">
+          <Reveal className="home-intro__panel">
+            <img src="/media/gallery/3spl5.webp" alt="3S Sports academy players in red team kit" className="home-intro__portrait" loading="lazy" decoding="async" width="1200" height="1600" />
+            <span className="home-intro__badge" aria-hidden>3S</span>
           </Reveal>
+          <Reveal as="figure" className="home-intro__photo" delay={0.1}>
+            <img src="/media/gallery/tp4.webp" alt="The 3S Sports academy squad lined up in team kit" loading="lazy" decoding="async" width="1600" height="900" />
+            <figcaption>The 3S squad</figcaption>
+          </Reveal>
+          {about.vision && (
+            <Reveal as="article" className="home-intro__card" delay={0.15}>
+              <span className="home-intro__num">01</span>
+              <h3>Vision</h3>
+              <p>{about.vision}</p>
+            </Reveal>
+          )}
+          {about.mission && (
+            <Reveal as="article" className="home-intro__card home-intro__card--lime" delay={0.2}>
+              <span className="home-intro__num">02</span>
+              <h3>Mission</h3>
+              <p>{about.mission}</p>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>
@@ -144,7 +163,8 @@ const ACTIVITIES = [
 
 export function HomeExperience() {
   return (
-    <section className="section" aria-labelledby="experience-title">
+    <section className="section cricket-art-host" aria-labelledby="experience-title">
+      <PitchStrip />
       <div className="container experience">
         <div className="experience__intro">
           <Reveal>
