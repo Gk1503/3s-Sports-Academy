@@ -5,7 +5,7 @@ import { JoinCta, SeamDivider } from '../../components/public/CricketArt';
 import { CricketGame } from '../../components/public/CricketGame';
 import { TestimonialsSection } from '../../components/public/sections';
 import {
-  HomeHero, HomeIntro, HomePrograms, HomeExperience, HomeReel, HomeCoaches, HomeFacilities,
+  HomeHero, HomeIntro, HomePrograms, HomeExperience, HomeReel, HomeCoaches, HomeFacilities, HomeAwards,
 } from '../../components/public/home/HomeSections';
 
 export default function HomePage() {
@@ -33,6 +33,7 @@ export default function HomePage() {
       <HomeReel settings={d.settings} />
       <SeamDivider tone="paper" />
       <HomeFacilities facilities={d.facilities} />
+      <HomeAwards />
       {/* Only testimonials with confirmed consent are returned by the API. */}
       <TestimonialsSection testimonials={d.testimonials} />
       <CricketGame />

@@ -286,3 +286,35 @@ export function HomeFacilities({ facilities }) {
     </section>
   );
 }
+
+// ---------------------------------------------------------------- awards day
+const AWARD_PHOTOS = [
+  { n: 145, alt: 'The 3S Sports squad holding their winner plaques' },
+  { n: 9, alt: 'Coaches and guests with a young player after the presentation' },
+  { n: 25, alt: 'Players and coaches gathered at the awards ceremony' },
+  { n: 31, alt: 'A player receiving a winner trophy' },
+  { n: 46, alt: 'Winner trophies and plaques laid out for the awards' },
+  { n: 14, alt: 'A young cricketer receiving a plaque from the chief guest' },
+];
+
+export function HomeAwards() {
+  return (
+    <section className="section awards" aria-labelledby="awards-title">
+      <div className="container">
+        <Reveal className="awards__head">
+          <Label>Awards day</Label>
+          <h2 id="awards-title" className="display">Champions <span className="home-intro__accent">celebrated.</span></h2>
+          <p className="lead">Trophies, plaques and proud moments from the 3S Sports prize distribution.</p>
+        </Reveal>
+        <ul className="awards__grid">
+          {AWARD_PHOTOS.map((p, i) => (
+            <Reveal key={p.n} as="li" className="awards__item" delay={(i % 3) * 0.06}>
+              <img src={`/media/gallery/moment${p.n}-thumb.webp`} alt={p.alt} loading="lazy" decoding="async" />
+            </Reveal>
+          ))}
+        </ul>
+        <div className="awards__cta"><Button to="/gallery" variant="outline" iconRight={ArrowRight}>See all photos</Button></div>
+      </div>
+    </section>
+  );
+}
